@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SAUDI ARABIA 360 — Explore the regions, cities, heritage, landmarks and natural wonders of Saudi Arabia.">
+<title>SAUDI ARABIA 360 | Explore the Kingdom</title>
+
+<style>
+:root {
+  --bg: #07140f;
+  --panel: #10251b;
+  --panel2: #163326;
+  --gold: #d8b46a;
+  --gold-light: #f0d99f;
+  --text: #f5f3eb;
+  --muted: #a9b9ad;
+  --green: #1d6848;
+  --border: rgba(216,180,106,.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select { font: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,20,15,.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1250px;
+  margin: auto;
+  padding: 15px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span { color: white; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(4,17,11,.96), rgba(4,17,11,.65), rgba(4,17,11,.35)),
+    linear-gradient(0deg, var(--bg), transparent 35%),
+    url("Images/saudi-001.jpg") center/cover no-repeat;
+  padding: 75px 8%;
+}
+
+.hero-content { max-width: 760px; }
+
+.eyebrow {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: #d2ded5;
+  font-size: 17px;
+  max-width: 620px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 5px;
+  background: var(--gold);
+  color: #152318;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  margin-left: 9px;
+}
+
+section { padding: 75px 22px; }
+
+.container { max-width: 1200px; margin: auto; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading small {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  margin: 9px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+.stats {
+  max-width: 1050px;
+  margin: -45px auto 0;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px 10px;
+}
+
+.stat { text-align: center; padding: 8px; }
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 31px;
+}
+
+.stat span { color: var(--muted); font-size: 13px; }
+
+.regions-section { background: #0a1b13; }
+
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.region-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 23px 17px;
+  border-radius: 9px;
+  transition: .25s;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+
+.region-card:hover {
+  transform: translateY(-5px);
+  background: var(--panel2);
+  border-color: var(--gold);
+}
+
+.region-card .number {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.region-card h3 { margin: 7px 0; font-size: 17px; }
+
+.region-card p { color: var(--muted); font-size: 12px; }
+
+.explore-section { background: var(--bg); }
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.toolbar input, .toolbar select {
+  width: 100%;
+  padding: 14px 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  outline: none;
+}
+
+.toolbar input:focus, .toolbar select:focus {
+  border-color: var(--gold);
+}
+
+.toolbar select option { background: var(--panel); }
+
+.results-line {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+}
+
+.place-card {
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: .25s;
+}
+
+.place-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.place-image {
+  height: 175px;
+  background: linear-gradient(135deg,#173c2b,#09170f);
+  position: relative;
+  overflow: hidden;
+}
+
+.place-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+
+.place-card:hover .place-image img { transform: scale(1.06); }
+
+.image-number {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,.72);
+  color: var(--gold);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.place-info { padding: 15px; }
+
+.place-info h3 { font-size: 16px; margin-bottom: 6px; }
+
+.place-info p { color: var(--muted); font-size: 12px; }
+
+.place-tag {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.no-results {
+  text-align: center;
+  color: var(--muted);
+  padding: 50px 10px;
+  grid-column: 1/-1;
+}
+
+.about-section { background: #0a1b13; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 350px;
+  border-radius: 12px;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.2),transparent),
+    url("Images/saudi-006.jpg") center/cover no-repeat;
+  border: 1px solid var(--border);
+}
+
+.about-text h2 { font-size: 36px; margin: 10px 0 18px; }
+
+.about-text p { color: var(--muted); margin-bottom: 15px; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 24px;
+}
+
+.feature .symbol { font-size: 27px; }
+
+.feature h3 { color: var(--gold); margin: 9px 0; }
+
+.feature p { color: var(--muted); font-size: 13px; }
+
+footer {
+  background: #040d08;
+  border-top: 1px solid var(--border);
+  padding: 35px 20px;
+  text-align: center;
+}
+
+footer .logo { margin-bottom: 10px; }
+
+footer p { color: var(--muted); font-size: 12px; }
+
+footer .copyright { margin-top: 15px; }
+
+@media(max-width:900px) {
+  .region-grid, .place-grid { grid-template-columns: repeat(3,1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:650px) {
+  .nav { flex-direction: column; }
+  .nav-links { justify-content: center; gap: 15px; }
+  .hero { min-height: 520px; padding: 60px 23px; }
+  .stats { grid-template-columns: repeat(2,1fr); margin: -25px 15px 0; }
+  .region-grid, .place-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .toolbar { grid-template-columns: 1fr; }
+  .place-image { height: 135px; }
+  .features { grid-template-columns: 1fr; }
+}
+
+@media(max-width:390px) {
+  .region-grid, .place-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#home">SAUDI <span>ARABIA</span> 360</a>
+    <div class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#regions">REGIONS</a>
+      <a href="#explore">EXPLORE</a>
+      <a href="#about">ABOUT</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">DISCOVER THE KINGDOM</div>
+    <h1>SAUDI ARABIA <span>360°</span></h1>
+    <p>
+      Explore the Kingdom of Saudi Arabia — from historic cities
+      and ancient civilizations to breathtaking deserts, mountains,
+      islands and modern wonders.
+    </p>
+    <a class="btn" href="#explore">EXPLORE THE KINGDOM</a>
+    <a class="btn btn-outline" href="#regions">13 REGIONS</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>13</strong><span>Administrative Regions</span></div>
+  <div class="stat"><strong>200</strong><span>Directory Entries</span></div>
+  <div class="stat"><strong>360°</strong><span>Explore Saudi Arabia</span></div>
+  <div class="stat"><strong>1</strong><span>Kingdom to Discover</span></div>
+</div>
+
+<section class="regions-section" id="regions">
+  <div class="container">
+    <div class="section-heading">
+      <small>EXPLORE THE KINGDOM</small>
+      <h2>The 13 Administrative Regions</h2>
+      <p>Discover the different regions that make up Saudi Arabia.</p>
+    </div>
+    <div class="region-grid" id="regionGrid"></div>
+  </div>
+</section>
+
+<section class="explore-section" id="explore">
+  <div class="container">
+    <div class="section-heading">
+      <small>THE DISCOVERY DIRECTORY</small>
+      <h2>Explore Places Across Saudi Arabia</h2>
+      <p>Search the directory by location name or select an administrative region.</p>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchInput" type="search"
+        placeholder="Search cities, landmarks, villages and more...">
+      <select id="regionFilter">
+        <option value="all">All Regions</option>
+      </select>
+    </div>
+
+    <div class="results-line" id="resultsCount" aria-live="polite"></div>
+    <div class="place-grid" id="placeGrid"></div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="container about-grid">
+    <div class="about-image" role="img" aria-label="Saudi Arabian landscape"></div>
+    <div class="about-text">
+      <div class="eyebrow">ABOUT THE PROJECT</div>
+      <h2>One Kingdom. Countless Stories.</h2>
+      <p>
+        SAUDI ARABIA 360 is a digital encyclopedia and discovery
+        project dedicated to exploring the Kingdom of Saudi Arabia.
+      </p>
+      <p>
+        From ancient heritage sites and traditional villages to
+        modern cities, natural landscapes and coastal destinations,
+        the project brings together places and information about
+        Saudi Arabia in one place.
+      </p>
+      <p>
+        Our goal is to keep expanding the directory and make
+        discovering the Kingdom easier for everyone.
+      </p>
+    </div>
+  </div>
+
+  <div class="container features">
+    <div class="feature">
+      <div class="symbol">🏛️</div>
+      <h3>History & Heritage</h3>
+      <p>Discover archaeological sites, historic towns, traditional architecture and cultural landmarks.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🏜️</div>
+      <h3>Nature & Geography</h3>
+      <p>Explore deserts, mountains, valleys, islands, beaches and natural wonders.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🌆</div>
+      <h3>Modern Saudi Arabia</h3>
+      <p>Discover modern cities, major developments, transport and contemporary destinations.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">SAUDI ARABIA 360</div>
+  <p>A digital encyclopedia and interactive discovery project about Saudi Arabia.</p>
+  <p class="copyright">© 2026 SAUDI ARABIA 360. All rights reserved.</p>
+</footer>
+
+<script>
+"use strict";
+
+const regions = [
+  "Riyadh",
+  "Makkah",
+  "Madinah",
+  "Eastern Province",
+  "Al Qassim",
+  "Asir",
+  "Tabuk",
+  "Hail",
+  "Northern Borders",
+  "Jazan",
+  "Najran",
+  "Al Baha",
+  "Al Jouf"
+];
+
+const regionDescriptions = {
+  "Riyadh": "Capital region and central Saudi Arabia",
+  "Makkah": "Western Saudi Arabia and the holy cities",
+  "Madinah": "Historic and spiritual destinations",
+  "Eastern Province": "Coastal cities and natural landscapes",
+  "Al Qassim": "Heritage towns and agricultural landscapes",
+  "Asir": "Mountains, forests and traditional villages",
+  "Tabuk": "Northwestern landscapes and historic sites",
+  "Hail": "Rock art, heritage and desert landscapes",
+  "Northern Borders": "Northern landscapes and communities",
+  "Jazan": "Southern mountains and Red Sea islands",
+  "Najran": "Ancient heritage and southern landscapes",
+  "Al Baha": "Forests, mountains and heritage villages",
+  "Al Jouf": "Oases, archaeology and northern heritage"
+};
+
+const places = [
+  ["Saudi Arabia Landscape","Riyadh"],
+  ["Riyadh City","Riyadh"],
+  ["Jeddah","Makkah"],
+  ["Makkah","Makkah"],
+  ["Madinah","Madinah"],
+  ["AlUla","Madinah"],
+  ["Diriyah","Riyadh"],
+  ["Abha","Asir"],
+  ["NEOM","Tabuk"],
+  ["Farasan Islands","Jazan"],
+  ["Edge of the World","Riyadh"],
+  ["Al Khobar","Eastern Province"],
+  ["Taif","Makkah"],
+  ["Tabuk City","Tabuk"],
+  ["Yanbu","Madinah"],
+  ["Hail City","Hail"],
+  ["Najran City","Najran"],
+  ["Jazan City","Jazan"],
+  ["Al Baha City","Al Baha"],
+  ["Al Qassim","Al Qassim"],
+
+  ["Ushaiger Heritage Village","Riyadh"],
+  ["Rijal Almaa Village","Asir"],
+  ["Dhee Ayn Village","Al Baha"],
+  ["Jubbah Rock Art","Hail"],
+  ["Elephant Rock","Madinah"],
+  ["Maraya","Madinah"],
+  ["Wadi Disah","Tabuk"],
+  ["Hisma Desert","Tabuk"],
+  ["Jabal Qarah","Eastern Province"],
+  ["Al Ahsa Oasis","Eastern Province"],
+  ["Ibrahim Palace","Eastern Province"],
+  ["Tarout Castle","Eastern Province"],
+  ["King Fahd Causeway","Eastern Province"],
+  ["Jubail Industrial City","Eastern Province"],
+  ["Ras Tanura","Eastern Province"],
+  ["King Abdullah Economic City","Makkah"],
+  ["Thuwal","Makkah"],
+  ["Rabigh","Makkah"],
+  ["Al Lith","Makkah"],
+  ["Umluj","Tabuk"],
+
+  ["Al Soudah Mountains","Asir"],
+  ["Green Mountain - Abha","Asir"],
+  ["Habala Hanging Village","Asir"],
+  ["Al Namas","Asir"],
+  ["Tanomah","Asir"],
+  ["Bisha","Asir"],
+  ["Wadi Lajab","Jazan"],
+  ["Fayfa Mountains","Jazan"],
+  ["Jazan Heritage Village","Jazan"],
+  ["Dumat Al Jandal","Al Jouf"],
+  ["Marid Castle","Al Jouf"],
+  ["Al Rajajil Stones","Al Jouf"],
+  ["Zaabal Castle","Al Jouf"],
+  ["Tayma Oasis","Tabuk"],
+  ["Bir Hadaj","Tabuk"],
+  ["Al Wajh","Tabuk"],
+  ["Duba","Tabuk"],
+  ["Sharma","Tabuk"],
+  ["Magna","Tabuk"],
+  ["Wadi Tayyib Ism","Tabuk"],
+
+  ["King Fahd Fountain","Makkah"],
+  ["Al Balad Historic District","Makkah"],
+  ["Jeddah Corniche","Makkah"],
+  ["Al Rahma Floating Mosque","Makkah"],
+  ["King Abdullah Financial District","Riyadh"],
+  ["Kingdom Centre Tower","Riyadh"],
+  ["Al Faisaliah Tower","Riyadh"],
+  ["Masmak Fortress","Riyadh"],
+  ["National Museum","Riyadh"],
+  ["At-Turaif","Riyadh"],
+  ["Bujairi Terrace","Riyadh"],
+  ["Red Sand Dunes","Riyadh"],
+  ["Al Wahbah Crater","Makkah"],
+  ["Murabba Palace","Riyadh"],
+  ["Al Uqair Beach","Eastern Province"],
+  ["Al Khobar Corniche","Eastern Province"],
+  ["Ithra","Eastern Province"],
+  ["Half Moon Bay","Eastern Province"],
+  ["Harrat Khaybar","Madinah"],
+  ["Jabal Abyad","Madinah"],
+
+  ["Qiddiya","Riyadh"],
+  ["Wadi Hanifah","Riyadh"],
+  ["Boulevard City","Riyadh"],
+  ["Masjid Al-Haram","Makkah"],
+  ["Abraj Al Bait Clock Tower","Makkah"],
+  ["Jabal Al-Nour","Makkah"],
+  ["Jabal Thawr","Makkah"],
+  ["Prophet's Mosque","Madinah"],
+  ["Quba Mosque","Madinah"],
+  ["Qiblatain Mosque","Madinah"],
+  ["Mount Uhud","Madinah"],
+  ["Qasr Al-Farid - Hegra","Madinah"],
+  ["Dadan Archaeological Site","Madinah"],
+  ["AlUla Old Town","Madinah"],
+  ["Jubbah Rock Art - Hail","Hail"],
+  ["Asir National Park","Asir"],
+  ["Farasan Islands Mangroves","Jazan"],
+  ["King Salman Park","Riyadh"],
+  ["Diplomatic Quarter","Riyadh"],
+  ["Barzan Palace","Hail"],
+
+  ["King Abdulaziz Center for World Culture","Eastern Province"],
+  ["Tarout Castle - Qatif","Eastern Province"],
+  ["Qaisariah Souq","Eastern Province"],
+  ["Jawatha Mosque","Eastern Province"],
+  ["King Fahd Causeway - Eastern Province","Eastern Province"],
+  ["Al Kharrarah National Park","Riyadh"],
+  ["Uruq Bani Ma'arid","Najran"],
+  ["Al-Ukhdood Archaeological Site","Najran"],
+  ["Emarah Palace","Najran"],
+  ["Al Qishlah Palace","Hail"],
+  ["A'arif Fort","Hail"],
+  ["Fayd Archaeological Site","Hail"],
+  ["Al-Muftaha Village","Asir"],
+  ["Shada Palace","Asir"],
+  ["Al-Habala Village","Asir"],
+  ["Wadi Najran","Najran"],
+  ["Al Bujairi Heritage Area","Riyadh"],
+  ["Souq Al Zal","Riyadh"],
+  ["Al Wajh Old Town","Tabuk"],
+  ["Ras Al Sheikh Humaid","Tabuk"],
+
+  ["Al Wahbah Crater - Taif Region","Makkah"],
+  ["Al Shafa","Makkah"],
+  ["Al Hada","Makkah"],
+  ["Souq Okaz","Makkah"],
+  ["Raghadan Forest","Al Baha"],
+  ["Thee Ain Heritage Village","Al Baha"],
+  ["Al Mandaq","Al Baha"],
+  ["Jazan Dam Lake","Jazan"],
+  ["Wadi Lajab - Jazan","Jazan"],
+  ["Fayfa Mountains - Jazan","Jazan"],
+  ["Tuwaiq Escarpment","Riyadh"],
+  ["Thumamah National Park","Riyadh"],
+  ["Rawdat Khuraim","Riyadh"],
+  ["Shaqra Heritage Town","Riyadh"],
+  ["Tharmada Heritage Village","Riyadh"],
+  ["Al Ghat Heritage Town","Riyadh"],
+  ["Al Zulfi","Riyadh"],
+  ["King Abdullah Park","Riyadh"],
+  ["Wadi Namar","Riyadh"],
+  ["Salwa","Eastern Province"],
+
+  ["Tabuk Castle","Tabuk"],
+  ["Al Hamra Palace - Tayma","Tabuk"],
+  ["Omar Ibn Al-Khattab Mosque","Al Jouf"],
+  ["Dumat Al Jandal Lake","Al Jouf"],
+  ["Al Jouf Olive Farms","Al Jouf"],
+  ["Zaabal Castle - Sakaka","Al Jouf"],
+  ["Harrat Viewpoint - AlUla","Madinah"],
+  ["Yanbu Historic District","Madinah"],
+  ["Yanbu Waterfront","Madinah"],
+  ["Jubail Marine Wildlife Sanctuary","Eastern Province"],
+  ["Ras Tanura Beach","Eastern Province"],
+  ["Qatif Old Town","Eastern Province"],
+  ["Al Mubarraz","Eastern Province"],
+  ["Uqair Historic Port","Eastern Province"],
+  ["Buraydah Date Market","Al Qassim"],
+  ["Unaizah Heritage Town","Al Qassim"],
+  ["Al Bassam Heritage House","Al Qassim"],
+  ["Al Rass","Al Qassim"],
+  ["Ain Heet Cave","Riyadh"],
+  ["Al Kharj Agricultural Farms","Riyadh"],
+
+  ["Jeddah Tower","Makkah"],
+  ["Jeddah Yacht Club","Makkah"],
+  ["Jeddah Art Promenade","Makkah"],
+  ["Obhur Creek","Makkah"],
+  ["North Obhur","Makkah"],
+  ["South Obhur","Makkah"],
+  ["Bab Makkah","Makkah"],
+  ["Nassif House","Makkah"],
+  ["Sharbatly House","Makkah"],
+  ["Al Tayebat International City","Makkah"],
+  ["King Abdulaziz International Airport","Makkah"],
+  ["Jeddah Islamic Port","Makkah"],
+  ["Al Hamra District","Makkah"],
+  ["Al Rawdah District","Makkah"],
+  ["Al Zahra District","Makkah"],
+  ["Al Andalus District","Makkah"],
+  ["Jeddah Sculpture Museum","Makkah"],
+  ["King Abdullah Sports City","Makkah"],
+  ["Jeddah Waterfront Mosque","Makkah"],
+  ["North Jeddah Waterfront","Makkah"],
+
+  ["King Abdullah Economic City - Rabigh","Makkah"],
+  ["Thuwal - Coastal Town","Makkah"],
+  ["Rabigh Coastline","Makkah"],
+  ["Umluj - Red Sea Coast","Tabuk"],
+  ["Sharma - Tabuk","Tabuk"],
+  ["Magna - Tabuk","Tabuk"],
+  ["Wadi Tayyib Ism - Tabuk","Tabuk"],
+  ["Wadi Disah - Tabuk","Tabuk"],
+  ["Hisma Desert - Tabuk","Tabuk"],
+  ["Al Wajh Old Town - Tabuk","Tabuk"],
+  ["Duba - Tabuk","Tabuk"],
+  ["Al Lith - Makkah Region","Makkah"],
+  ["Farasan Heritage Village","Jazan"],
+  ["Al Soudah - Asir","Asir"],
+  ["Tanomah - Asir","Asir"],
+  ["Al Namas - Asir","Asir"],
+  ["Bisha - Asir","Asir"],
+  ["Dhee Ayn - Al Baha","Al Baha"],
+  ["Ushaiger - Riyadh Region","Riyadh"],
+  ["Rijal Almaa - Asir","Asir"]
+];
+
+const regionGrid = document.getElementById("regionGrid");
+const regionFilter = document.getElementById("regionFilter");
+const searchInput = document.getElementById("searchInput");
+const placeGrid = document.getElementById("placeGrid");
+const resultsCount = document.getElementById("resultsCount");
+
+function createRegions() {
+  regions.forEach((region, index) => {
+    const card = document.createElement("button");
+    card.className = "region-card";
+    card.type = "button";
+    card.innerHTML = `
+      <span class="number">REGION ${String(index + 1).padStart(2,"0")}</span>
+      <h3>${region}</h3>
+      <p>${regionDescriptions[region]}</p>
+    `;
+    card.addEventListener("click", () => {
+      regionFilter.value = region;
+      document.getElementById("explore").scrollIntoView({behavior:"smooth"});
+      renderPlaces();
+    });
+    regionGrid.appendChild(card);
+
+    const option = document.createElement("option");
+    option.value = region;
+    option.textContent = region;
+    regionFilter.appendChild(option);
+  });
+}
+
+function renderPlaces() {
+  const search = searchInput.value.trim().toLowerCase();
+  const selectedRegion = regionFilter.value;
+
+  const filtered = places
+    .map((place, index) => ({
+      name: place[0],
+      region: place[1],
+      number: index + 1
+    }))
+    .filter(place => {
+      const matchesSearch =
+        place.name.toLowerCase().includes(search) ||
+        place.region.toLowerCase().includes(search);
+
+      const matchesRegion =
+        selectedRegion === "all" ||
+        place.region === selectedRegion;
+
+      return matchesSearch && matchesRegion;
+    });
+
+  resultsCount.textContent =
+    `Showing ${filtered.length} of ${places.length} directory entries`;
+
+  placeGrid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    placeGrid.innerHTML = `
+      <div class="no-results">
+        <h3>No locations found</h3>
+        <p>Try another search term or select a different region.</p>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(place => {
+    const card = document.createElement("article");
+    card.className = "place-card";
+
+    const imageNumber = String(place.number).padStart(3,"0");
+    const imagePath = `Images/saudi-${imageNumber}.jpg`;
+
+    card.innerHTML = `
+      <div class="place-image">
+        <img src="${imagePath}"
+          alt="${place.name}"
+          loading="lazy"
+          onerror="this.style.display='none'">
+        <span class="image-number">#${imageNumber}</span>
+      </div>
+      <div class="place-info">
+        <h3>${place.name}</h3>
+        <p>${place.region} Region</p>
+        <span class="place-tag">SAUDI ARABIA</span>
+      </div>
+    `;
+
+    placeGrid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", renderPlaces);
+regionFilter.addEventListener("change", renderPlaces);
+
+createRegions();
+renderPlaces();
+</script>
+
+</body>
+</html>
