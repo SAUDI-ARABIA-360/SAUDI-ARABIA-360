@@ -3,596 +3,431 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SAUDI ARABIA 360 - Explore the Kingdom through a digital encyclopedia and interactive atlas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081910">
+<meta name="description" content="Explore Saudi Arabia through a digital encyclopedia and interactive atlas.">
 <title>SAUDI ARABIA 360 | Kingdom Encyclopedia</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
-:root {
-  --bg:#081910;
-  --panel:#11291d;
-  --panel2:#183726;
-  --gold:#d7b66f;
-  --cream:#f5f1e7;
-  --muted:#aab9ad;
-  --border:rgba(215,182,111,.25);
-}
+:root{--bg:#081910;--panel:#10271b;--panel2:#163323;--gold:#d7b66f;--gold2:#f0d99b;--text:#f4f0e5;--muted:#aab9a9;--line:#ffffff1c;--green:#789b72}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:"DM Sans",Arial,sans-serif;line-height:1.7}
-a{color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1200px,92%);margin:auto}
-.gold{color:var(--gold)}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
-h1,h2,h3{line-height:1.25}
-h2{font-family:Cinzel,serif;font-size:clamp(27px,4vw,40px)}
-header{position:sticky;top:0;z-index:1000;background:rgba(8,25,16,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
-.nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-family:Cinzel,serif;color:var(--gold);font-size:20px;font-weight:800}
-.brand span{color:var(--cream)}
-.navlinks{display:flex;gap:20px;flex-wrap:wrap}
-.navlinks a{font-size:12px;font-weight:700;color:var(--muted)}
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{color:inherit}
+::selection{background:var(--gold);color:#081910}
+.nav{position:sticky;top:0;z-index:1000;background:#081910ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);min-height:75px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Cinzel,serif;color:var(--gold);font-size:20px;font-weight:800;white-space:nowrap}
+.logo small{display:block;font:9px 'DM Sans';letter-spacing:3px;color:var(--muted);margin-top:3px}
+.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:11px;color:#d3d9cf}
 .navlinks a:hover{color:var(--gold)}
-.menu{display:none;background:none;color:var(--cream);border:1px solid var(--border);padding:8px}
-.hero{min-height:500px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 40%,#284832 0%,transparent 40%),linear-gradient(120deg,#081910,#102b1d)}
-.hero-content{padding:85px 0;max-width:790px}
-.hero h1{font-family:Cinzel,serif;font-size:clamp(42px,7vw,78px);margin:18px 0;line-height:1.08}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:610px;padding:100px 8%;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 35%,#345b363d,transparent 45%),linear-gradient(115deg,#081910,#102b1b 60%,#1b3923)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#d7b66f22 1px,transparent 1px),linear-gradient(90deg,#d7b66f22 1px,transparent 1px);background-size:55px 55px}
+.hero-content{position:relative;max-width:760px}
+.eyebrow,.kicker{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:700}
+.hero h1{font:clamp(52px,8vw,100px)/1.05 Cinzel,serif;margin:25px 0}
 .hero h1 span{color:var(--gold)}
-.hero p{color:#cbd5cb;max-width:680px}
-.btn{display:inline-block;background:var(--gold);color:#102016;padding:12px 20px;border-radius:4px;font-size:12px;font-weight:800;border:1px solid var(--gold);margin:20px 8px 0 0}
+.hero p{color:#c4d0c0;max-width:650px;line-height:1.9;font-size:15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 21px;border:1px solid var(--gold);background:var(--gold);color:#132116;font-size:11px;font-weight:800;letter-spacing:1px}
 .btn.outline{background:transparent;color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#0d2116;border-block:1px solid var(--border)}
-.stat{text-align:center;padding:22px 8px;border-right:1px solid var(--border)}
-.stat:last-child{border:0}
-.stat strong{display:block;color:var(--gold);font-family:Cinzel,serif;font-size:27px}
-.stat span{font-size:11px;color:var(--muted)}
-section{padding:70px 0}
-.section-head{text-align:center;margin-bottom:35px}
-.section-head h2{margin:10px 0}
-.section-head p{color:var(--muted);max-width:720px;margin:auto}
-.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:25px}
-.panel h3{font-family:Cinzel,serif;color:var(--gold);margin-bottom:12px}
-.panel p{color:#c4d0c6;font-size:14px}
-.facts{display:grid;gap:10px}
-.fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding:8px 0;font-size:13px}
-.fact span{color:var(--muted)}
-.regions{background:#0c2015}
-.region-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.region-card{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:19px;color:var(--cream);text-align:left;transition:.2s}
-.region-card:hover{border-color:var(--gold);background:var(--panel2);transform:translateY(-3px)}
-.region-card small{color:var(--gold);letter-spacing:2px}
-.region-card h3{margin:8px 0;font-size:17px}
-.region-card p{font-size:12px;color:var(--muted)}
-.explorer-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
-.filters{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px;position:sticky;top:95px}
-.filters h3{font-family:Cinzel,serif;color:var(--gold);margin-bottom:15px}
-.field{margin-bottom:14px}
-.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-.field input,.field select{width:100%;padding:11px;background:#091a12;color:var(--cream);border:1px solid var(--border);border-radius:4px}
-.field select option{background:#10251a}
-.reset{width:100%;padding:10px;background:transparent;color:var(--gold);border:1px solid var(--border);border-radius:4px}
-.directory-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px;color:var(--muted);font-size:12px}
-.place-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.place-card{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:7px;color:var(--cream);text-align:left;transition:.2s}
-.place-card:hover{border-color:var(--gold);background:var(--panel2)}
-.place-card small{color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.place-card h3{font-size:16px;margin:7px 0}
-.place-card p{font-size:12px;color:var(--muted)}
-.place-card span{display:block;color:var(--gold);font-size:11px;margin-top:10px}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--border)}
-.profile{display:none;margin-top:22px;background:var(--panel);border:1px solid var(--gold);border-radius:9px;padding:24px}
+.hero-stamp{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:260px;height:260px;border:1px solid #d7b66f66;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:38px Cinzel,serif;box-shadow:0 0 0 25px #d7b66f0a,0 0 0 55px #d7b66f08}
+.hero-stamp span{font-size:12px;letter-spacing:4px;display:block;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#0d2115;border-block:1px solid var(--line)}
+.stat{text-align:center;padding:27px 10px;border-right:1px solid var(--line)}
+.stat strong{font:32px Cinzel;color:var(--gold)}
+.stat span{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:7px}
+.section{padding:85px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+h2{font:clamp(30px,4vw,48px) Cinzel,serif;margin-top:12px}
+.intro{font-size:13px;line-height:1.9;color:var(--muted);max-width:440px}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.region{background:linear-gradient(145deg,#183624,#0d2115);border:1px solid var(--line);padding:22px;min-height:165px;transition:.25s;cursor:pointer;position:relative;overflow:hidden}
+.region:hover{transform:translateY(-5px);border-color:var(--gold)}
+.region .num{font-size:10px;color:var(--gold);letter-spacing:2px}
+.region h3{font:21px Cinzel;margin-top:29px}
+.region p{font-size:11px;color:var(--muted);margin-top:7px}
+.region:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #d7b66f22;border-radius:50%;right:-45px;bottom:-45px}
+.directory,.knowledge{background:#0d2115}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.controls input,.controls select{width:100%;background:#081910;color:white;border:1px solid var(--line);padding:14px;outline:none;border-radius:2px}
+.controls input:focus,.controls select:focus{border-color:var(--gold)}
+.controls option{background:#10271b}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}
+.chip{background:transparent;border:1px solid var(--line);padding:9px 13px;color:var(--muted);font-size:10px}
+.chip.active,.chip:hover{background:var(--gold);color:#142016;border-color:var(--gold)}
+.results-line{font-size:11px;color:var(--muted);margin:0 0 15px}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.place{background:#132c1d;border:1px solid var(--line);padding:22px;min-height:200px;transition:.2s;display:flex;flex-direction:column}
+.place:hover{border-color:var(--gold);transform:translateY(-3px)}
+.place .type{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.place h3{font:22px Cinzel;margin:15px 0 8px}
+.place p{font-size:12px;line-height:1.75;color:var(--muted);flex:1}
+.place-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.place-foot small{color:var(--gold);font-size:10px}
+.open-profile{border:0;background:none;color:var(--gold);font-size:11px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)}
+.profile{display:none;background:#10271b;border:1px solid #d7b66f55;padding:30px;margin-top:25px}
 .profile.show{display:block}
-.profile-top{display:flex;justify-content:space-between;gap:15px;align-items:start;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px}
-.profile-top h2{color:var(--gold);margin:5px 0}
-.close{background:transparent;color:var(--cream);border:1px solid var(--border);padding:7px 12px;border-radius:4px}
-.profile-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:18px}
-.profile-photo{width:100%;height:290px;object-fit:cover;border-radius:7px;background:#203b29;border:1px solid var(--border)}
-.photo-caption{font-size:10px;color:var(--muted);margin-top:6px}
-.profile-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.profile-block{background:#0b2015;padding:15px;border-radius:6px}
-.profile-block h4{font-size:12px;color:var(--gold);margin-bottom:7px}
-.profile-block p{font-size:12px;color:#c5d0c7}
-.profile-note{color:var(--muted);font-size:11px;margin-top:15px}
-.map-section{background:#0c2015}
-.map-layout{display:grid;grid-template-columns:1fr 280px;gap:18px}
-#map{height:480px;border-radius:8px;border:1px solid var(--border);z-index:1}
-.map-info{background:var(--panel);padding:20px;border:1px solid var(--border);border-radius:8px}
-.map-info h3{font-family:Cinzel,serif;color:var(--gold);margin-bottom:10px}
-.map-info p{font-size:12px;color:var(--muted);margin-bottom:10px}
-.map-info button{display:block;width:100%;text-align:left;background:#0b2015;border:1px solid var(--border);color:var(--cream);padding:9px;margin:7px 0;border-radius:4px;font-size:12px}
+.profile-top{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.profile h3{font:clamp(26px,4vw,38px) Cinzel;color:var(--gold)}
+.close-profile{background:none;border:1px solid var(--line);padding:9px 14px}
+.profile-image{width:100%;max-height:380px;object-fit:cover;margin:22px 0;background:#081910}
+.profile-text{color:#c2cebf;font-size:13px;line-height:1.95}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.profile-info{padding:17px;background:#081910;border:1px solid var(--line)}
+.profile-info strong{display:block;color:var(--gold);font-size:11px;margin-bottom:8px}
+.profile-info p{font-size:12px;line-height:1.8;color:var(--muted)}
+.map-area{display:grid;grid-template-columns:1fr 1.4fr;gap:30px}
+.map-text p{font-size:13px;color:var(--muted);line-height:1.9;margin-top:18px}
+.map-note{margin-top:25px;padding:17px;border-left:2px solid var(--gold);background:#10271b;color:var(--muted);font-size:11px;line-height:1.8}
+#map{height:480px;border:1px solid var(--line);z-index:1}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10271b;color:white}
+.leaflet-popup-content{font-family:'DM Sans';font-size:12px}
 .knowledge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.knowledge-card{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:22px}
-.knowledge-card h3{color:var(--gold);font-family:Cinzel,serif;margin:9px 0}
-.knowledge-card p{color:var(--muted);font-size:13px}
-.sources{background:#0c2015}
-.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.source-card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:6px}
-.source-card h3{font-size:14px;color:var(--gold)}
-.source-card p{font-size:12px;color:var(--muted);margin:5px 0}
-.source-card a{font-size:12px;color:var(--gold);text-decoration:underline}
-footer{text-align:center;background:#051009;border-top:1px solid var(--border);padding:35px 0}
-footer p{color:var(--muted);font-size:11px;margin-top:8px}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10251a;color:#f5f1e7}
-.leaflet-popup-content strong{color:#d7b66f}
-@media(max-width:850px){
-.region-grid{grid-template-columns:repeat(3,1fr)}
-.explorer-layout{grid-template-columns:220px 1fr}
-.map-layout{grid-template-columns:1fr}
-}
+.knowledge-card{padding:25px;background:#132c1d;border:1px solid var(--line)}
+.knowledge-card .icon{font-size:26px}
+.knowledge-card h3{font:20px Cinzel;color:var(--gold);margin:17px 0 10px}
+.knowledge-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+.timeline{border-left:1px solid var(--gold);margin:25px 0 0 10px;padding-left:25px}
+.timeline-item{position:relative;margin-bottom:25px}
+.timeline-item:before{content:"";position:absolute;left:-30px;top:5px;width:9px;height:9px;background:var(--gold);border-radius:50%}
+.timeline-item strong{color:var(--gold);font-size:12px}
+.timeline-item p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:5px}
+.source-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}
+.source{padding:17px;background:#10271b;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.source a{color:var(--gold);text-decoration:underline}
+footer{padding:45px 7%;border-top:1px solid var(--line);background:#06130c}
+.footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{font-size:11px;line-height:1.9;color:var(--muted);max-width:500px;margin-top:12px}
+footer small{display:block;margin-top:30px;border-top:1px solid var(--line);padding-top:20px;color:#849384}
+.credit{margin-top:18px!important;color:var(--gold)!important;font-family:Cinzel,serif;font-size:15px!important;letter-spacing:1px}
+@media(max-width:900px){.hero-stamp{opacity:.22;right:-70px}.regions{grid-template-columns:repeat(2,1fr)}.places{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}}
 @media(max-width:650px){
-.menu{display:block}
-.nav{padding:12px 0}
-.navlinks{display:none;position:absolute;top:75px;left:0;right:0;background:#081910;padding:18px;flex-direction:column}
-.navlinks.open{display:flex}
-.stats{grid-template-columns:repeat(2,1fr)}
-.stat:nth-child(2){border-right:0}
-.intro-grid,.explorer-layout{grid-template-columns:1fr}
-.filters{position:static}
-.region-grid{grid-template-columns:repeat(2,1fr)}
-.place-grid{grid-template-columns:1fr}
-.profile-layout,.profile-sections{grid-template-columns:1fr}
-.knowledge-grid,.source-grid{grid-template-columns:1fr}
-#map{height:360px}
+.nav{padding:14px 5%}.menu{display:block}
+.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#081910;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.navlinks.open{display:flex}.hero{padding:85px 7%;min-height:570px}.hero-stamp{display:none}
+.section{padding:65px 6%}.stats{grid-template-columns:repeat(2,1fr)}
+.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.section-head{display:block}.section-head .intro{margin-top:15px}
+.controls{grid-template-columns:1fr}.regions,.places,.knowledge-grid{grid-template-columns:1fr}
+.map-area{grid-template-columns:1fr}#map{height:380px}
+.profile-grid,.source-list{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="container nav">
-<a class="brand" href="#home">SAUDI <span>ARABIA</span> 360</a>
-<button class="menu" id="menuButton">MENU ☰</button>
-<nav class="navlinks" id="navlinks">
-<a href="#home">HOME</a>
-<a href="#overview">OVERVIEW</a>
-<a href="#regions">REGIONS</a>
-<a href="#explorer">ENCYCLOPEDIA</a>
-<a href="#atlas">ATLAS</a>
-<a href="#knowledge">KNOWLEDGE</a>
-<a href="#sources">SOURCES</a>
+<header class="nav">
+<a class="logo" href="#home">SAUDI ARABIA 360<small>THE KINGDOM ENCYCLOPEDIA</small></a>
+<button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+<nav class="navlinks">
+<a href="#home">HOME</a><a href="#overview">OVERVIEW</a>
+<a href="#regions">REGIONS</a><a href="#encyclopedia">ENCYCLOPEDIA</a>
+<a href="#atlas">ATLAS</a><a href="#knowledge">KNOWLEDGE</a><a href="#sources">SOURCES</a>
 </nav>
-</div>
 </header>
 
-<main>
-
 <section class="hero" id="home">
-<div class="container hero-content">
+<div class="hero-content">
 <div class="eyebrow">THE KINGDOM OF SAUDI ARABIA</div>
 <h1>SAUDI ARABIA<br><span>360°</span></h1>
-<p>A digital encyclopedia and interactive atlas exploring the Kingdom's geography, history, cities, settlements, culture, heritage and natural landscapes.</p>
+<p>A growing digital encyclopedia and interactive atlas exploring the Kingdom's regions, cities, settlements, history, culture, heritage and extraordinary natural landscapes.</p>
+<div class="actions">
 <a class="btn" href="#regions">EXPLORE THE REGIONS</a>
 <a class="btn outline" href="#atlas">OPEN THE ATLAS</a>
 </div>
+</div>
+<div class="hero-stamp">KSA<span>DISCOVER THE KINGDOM</span></div>
 </section>
 
-<div class="stats">
+<section class="stats" id="overview">
 <div class="stat"><strong>13</strong><span>ADMINISTRATIVE REGIONS</span></div>
-<div class="stat"><strong>2.15M</strong><span>APPROX. SQUARE KILOMETRES</span></div>
-<div class="stat"><strong>1932</strong><span>MODERN KINGDOM ESTABLISHED</span></div>
-<div class="stat"><strong>360°</strong><span>EXPLORE THE KINGDOM</span></div>
-</div>
-
-<section id="overview">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">A COUNTRY OF MANY LANDSCAPES</div>
-<h2>Discover Saudi Arabia</h2>
-<p>Explore the geography, history, people and places of the Kingdom.</p>
-</div>
-<div class="intro-grid">
-<article class="panel">
-<h3>About the Kingdom</h3>
-<p>The Kingdom of Saudi Arabia occupies most of the Arabian Peninsula. It has coastlines along the Red Sea to the west and the Arabian Gulf to the east. Its landscapes include deserts, mountains, plateaus, coastal plains, oases and volcanic fields.</p>
-<br>
-<p>Saudi Arabia contains the holy cities of Makkah and Madinah, historic trade routes, archaeological landscapes, traditional settlements and modern urban centres. Its heritage reflects centuries of trade, pilgrimage, migration, craftsmanship and regional traditions.</p>
-<br>
-<p>The country is divided into thirteen administrative regions. Each region has its own geography, settlements, history and cultural characteristics.</p>
-</article>
-<aside class="panel">
-<h3>Kingdom at a Glance</h3>
-<div class="facts">
-<div class="fact"><span>Capital</span><strong>Riyadh</strong></div>
-<div class="fact"><span>Official language</span><strong>Arabic</strong></div>
-<div class="fact"><span>Currency</span><strong>Saudi Riyal</strong></div>
-<div class="fact"><span>National Day</span><strong>23 September</strong></div>
-<div class="fact"><span>Regions</span><strong>13</strong></div>
-<div class="fact"><span>Western coast</span><strong>Red Sea</strong></div>
-<div class="fact"><span>Eastern coast</span><strong>Arabian Gulf</strong></div>
-</div>
-</aside>
-</div>
-</div>
+<div class="stat"><strong>7</strong><span>GEOGRAPHICAL ZONES</span></div>
+<div class="stat"><strong>360°</strong><span>WAYS TO DISCOVER</span></div>
+<div class="stat"><strong>∞</strong><span>PLACES TO EXPLORE</span></div>
 </section>
 
-<section class="regions" id="regions">
-<div class="container">
+<section class="section" id="regions">
 <div class="section-head">
-<div class="eyebrow">ADMINISTRATIVE GEOGRAPHY</div>
-<h2>The 13 Regions</h2>
-<p>Select a region to explore its profile and find its listed places.</p>
+<div><div class="kicker">THE ADMINISTRATIVE MAP</div><h2>Explore 13 Regions</h2></div>
+<p class="intro">Discover the distinct landscapes, communities, heritage and identities of Saudi Arabia's thirteen administrative regions.</p>
 </div>
-<div class="region-grid" id="regionGrid"></div>
-</div>
+<div class="regions" id="regionGrid"></div>
 </section>
 
-<section id="explorer">
-<div class="container">
+<section class="section directory" id="encyclopedia">
 <div class="section-head">
-<div class="eyebrow">SEARCH THE KINGDOM</div>
-<h2>Saudi Arabia Encyclopedia</h2>
-<p>Search the initial directory of cities, towns, villages, natural places, heritage sites and landmarks.</p>
+<div><div class="kicker">THE PLACE DIRECTORY</div><h2>Kingdom Encyclopedia</h2></div>
+<p class="intro">Explore a growing collection of cities, towns, archaeological sites, natural features, historic districts and destinations.</p>
 </div>
-
-<div class="explorer-layout">
-<aside class="filters">
-<h3>Find a Place</h3>
-<div class="field">
-<label for="search">SEARCH</label>
-<input id="search" type="search" placeholder="Search places or keywords...">
-</div>
-<div class="field">
-<label for="regionSelect">REGION</label>
-<select id="regionSelect"><option value="all">All 13 regions</option></select>
-</div>
-<div class="field">
-<label for="typeSelect">CATEGORY</label>
-<select id="typeSelect">
-<option value="all">All categories</option>
-<option>City</option>
-<option>Town</option>
-<option>Village</option>
-<option>Heritage</option>
-<option>Nature</option>
-<option>Landmark</option>
+<div class="controls">
+<input id="search" placeholder="Search places, regions or topics..." oninput="renderPlaces()">
+<select id="regionFilter" onchange="renderPlaces()"><option value="">All regions</option></select>
+<select id="typeFilter" onchange="renderPlaces()">
+<option value="">All categories</option><option>City</option><option>Town</option><option>Village</option><option>Heritage</option><option>Nature</option><option>Archaeology</option><option>Landmark</option><option>Coastal</option><option>District</option><option>Island</option>
 </select>
 </div>
-<button class="reset" id="reset">RESET FILTERS</button>
-<p style="font-size:11px;color:var(--muted);margin-top:14px">The directory is an expanding starting database, not yet a complete inventory of all Saudi settlements.</p>
-</aside>
-
-<div>
-<div class="directory-top">
-<span id="resultCount">Loading directory...</span>
-<span>SELECT A PLACE TO OPEN ITS PROFILE</span>
-</div>
-<div class="place-grid" id="placeGrid"></div>
-
-<article class="profile" id="profile">
-<div class="profile-top">
-<div>
-<div class="eyebrow" id="profileType"></div>
-<h2 id="profileName"></h2>
-<p id="profileRegion" style="color:var(--muted);font-size:12px"></p>
-</div>
-<button class="close" id="closeProfile">CLOSE ✕</button>
-</div>
-
-<div class="profile-layout">
-<div>
-<img id="profileImage" class="profile-photo" alt="Location photograph">
-<p id="photoCaption" class="photo-caption"></p>
-</div>
-<div class="profile-sections">
-<div class="profile-block"><h4>OVERVIEW</h4><p id="description"></p></div>
-<div class="profile-block"><h4>GEOGRAPHY</h4><p id="geography"></p></div>
-<div class="profile-block"><h4>HISTORY</h4><p id="history"></p></div>
-<div class="profile-block"><h4>IMPORTANCE</h4><p id="importance"></p></div>
-</div>
-</div>
-<p class="profile-note" id="profileNote"></p>
-</article>
-</div>
-</div>
+<div class="chips" id="regionChips"></div>
+<div class="results-line" id="resultCount"></div>
+<div class="places" id="placesGrid"></div>
+<div class="profile" id="profile">
+<div class="profile-top"><div><div class="kicker">LOCATION PROFILE</div><h3 id="profileTitle"></h3></div><button class="close-profile" onclick="closeProfile()">CLOSE ✕</button></div>
+<img class="profile-image" id="profileImage" alt="Location photograph" hidden>
+<div class="profile-text" id="profileDescription"></div>
+<div class="profile-grid" id="profileInfo"></div>
 </div>
 </section>
 
-<section class="map-section" id="atlas">
-<div class="container">
+<section class="section" id="atlas">
 <div class="section-head">
-<div class="eyebrow">GEOGRAPHICAL DISCOVERY</div>
-<h2>Interactive Saudi Arabia Atlas</h2>
-<p>Explore selected reference locations on the map. Select a marker to view its name and region.</p>
+<div><div class="kicker">GEOGRAPHICAL EXPLORATION</div><h2>The Kingdom Atlas</h2></div>
+<p class="intro">Explore the geographical spread of selected Saudi locations. Select a marker to view its name and open its encyclopedia profile.</p>
 </div>
-<div class="map-layout">
+<div class="map-area">
+<div class="map-text">
+<div class="kicker">INTERACTIVE MAP</div><h2>Discover the Land</h2>
+<p>Saudi Arabia includes extensive deserts, mountain ranges, coastal plains, oases, volcanic fields and historic settlements. Its geography connects the Red Sea to the Arabian Gulf.</p>
+<div class="map-note">Map markers represent selected entries in this website's location directory. The directory will continue to expand as more locations are researched and verified.</div>
+</div>
 <div id="map"></div>
-<aside class="map-info">
-<h3>Map Explorer</h3>
-<p>The map displays selected reference points. It is not an official administrative boundary map.</p>
-<div id="mapList"></div>
-<p style="margin-top:12px">Internet access is required to load map tiles.</p>
-</aside>
-</div>
 </div>
 </section>
 
-<section id="knowledge">
-<div class="container">
+<section class="section knowledge" id="knowledge">
 <div class="section-head">
-<div class="eyebrow">LEARN ABOUT THE KINGDOM</div>
-<h2>Knowledge Library</h2>
-<p>The encyclopedia is designed to expand into these research areas.</p>
+<div><div class="kicker">UNDERSTAND THE KINGDOM</div><h2>Knowledge Centre</h2></div>
+<p class="intro">Explore essential themes that help explain the Kingdom's geography, history, society and development.</p>
 </div>
 <div class="knowledge-grid">
-<article class="knowledge-card"><div>⛰️</div><h3>Physical Geography</h3><p>Mountains, plateaus, deserts, valleys, coastlines, islands, oases and geological formations.</p></article>
-<article class="knowledge-card"><div>🏺</div><h3>History & Archaeology</h3><p>Ancient settlements, archaeological discoveries, historical routes, architecture and heritage.</p></article>
-<article class="knowledge-card"><div>🌿</div><h3>Environment & Wildlife</h3><p>Ecosystems, protected areas, native plants, wildlife and conservation.</p></article>
-<article class="knowledge-card"><div>🏙️</div><h3>Cities & Settlements</h3><p>Regional capitals, governorates, cities, towns, villages and neighbourhoods.</p></article>
-<article class="knowledge-card"><div>🎭</div><h3>Culture & Society</h3><p>Regional traditions, crafts, architecture, food, clothing and local heritage.</p></article>
-<article class="knowledge-card"><div>🚆</div><h3>Economy & Infrastructure</h3><p>Industry, agriculture, energy, transport, ports, airports, roads and development.</p></article>
+<article class="knowledge-card"><div class="icon">🏜️</div><h3>Geography & Climate</h3><p>The Arabian Peninsula contains deserts, plateaus, mountains, wadis and coastal environments. Saudi Arabia experiences varied regional climates, from arid interiors to cooler highlands and humid coastal areas.</p></article>
+<article class="knowledge-card"><div class="icon">🏛️</div><h3>History & Archaeology</h3><p>The Kingdom contains evidence of ancient human settlement, trade routes, early kingdoms, Islamic history and historic towns. Sites such as AlUla, Diriyah and Hail preserve important parts of this story.</p></article>
+<article class="knowledge-card"><div class="icon">🧵</div><h3>Culture & Heritage</h3><p>Saudi cultural traditions include regional architecture, poetry, crafts, hospitality, food, music and distinctive clothing. Customs and traditions vary across the country's regions.</p></article>
+<article class="knowledge-card"><div class="icon">🌊</div><h3>Seas & Coastlines</h3><p>The Red Sea lies west of the Kingdom and the Arabian Gulf lies to the east. Their coastlines include ports, beaches, islands, coral reefs and important marine ecosystems.</p></article>
+<article class="knowledge-card"><div class="icon">🏙️</div><h3>Cities & Development</h3><p>Riyadh, Jeddah, Makkah, Madinah, Dammam and other urban centres have distinct roles in administration, commerce, pilgrimage, industry, education and culture.</p></article>
+<article class="knowledge-card"><div class="icon">🌴</div><h3>Agriculture & Oases</h3><p>Oases and agricultural areas have long supported settlement in the Kingdom. Date palms, farms and traditional water-management systems remain important parts of many local landscapes.</p></article>
+</div>
+<div style="margin-top:55px">
+<div class="kicker">A SHORT HISTORICAL TIMELINE</div><h2>Through the Ages</h2>
+<div class="timeline">
+<div class="timeline-item"><strong>Ancient Arabia</strong><p>Human communities, trade networks and early cultures developed across the Arabian Peninsula over thousands of years.</p></div>
+<div class="timeline-item"><strong>7th Century CE</strong><p>The rise of Islam in Makkah and Madinah transformed the religious and historical significance of the region.</p></div>
+<div class="timeline-item"><strong>1744</strong><p>The alliance between Imam Muhammad bin Saud and Sheikh Muhammad bin Abdul Wahhab became a major turning point in the history of the First Saudi State.</p></div>
+<div class="timeline-item"><strong>1902</strong><p>Abdulaziz bin Abdul Rahman Al Saud recaptured Riyadh, beginning the campaign that led to the unification of the Kingdom.</p></div>
+<div class="timeline-item"><strong>1932</strong><p>The Kingdom of Saudi Arabia was officially unified and proclaimed on 23 September.</p></div>
+<div class="timeline-item"><strong>Modern Saudi Arabia</strong><p>Major development programmes have expanded infrastructure, tourism, culture, technology and economic diversification.</p></div>
 </div>
 </div>
 </section>
 
-<section class="sources" id="sources">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">RESEARCH AND VERIFICATION</div>
-<h2>Research Sources</h2>
-<p>These official and established sources can help expand and verify the encyclopedia.</p>
-</div>
-<div class="source-grid">
-<article class="source-card"><h3>Saudi Vision 2030</h3><p>National development programmes and progress.</p><a href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener">Official website ↗</a></article>
-<article class="source-card"><h3>Saudi Tourism Authority</h3><p>Destinations and tourism information.</p><a href="https://www.visitsaudi.com/" target="_blank" rel="noopener">Official website ↗</a></article>
-<article class="source-card"><h3>General Authority for Statistics</h3><p>Official statistics and population data.</p><a href="https://www.stats.gov.sa/" target="_blank" rel="noopener">Official website ↗</a></article>
-<article class="source-card"><h3>UNESCO World Heritage Centre</h3><p>International heritage listings and site descriptions.</p><a href="https://whc.unesco.org/" target="_blank" rel="noopener">Official website ↗</a></article>
-<article class="source-card"><h3>Saudi Geological Survey</h3><p>Geology and earth science information.</p><a href="https://sgs.gov.sa/" target="_blank" rel="noopener">Official website ↗</a></article>
-<article class="source-card"><h3>National Center for Wildlife</h3><p>Wildlife and biodiversity information.</p><a href="https://www.ncw.gov.sa/" target="_blank" rel="noopener">Official website ↗</a></article>
-</div>
+<section class="section" id="sources">
+<div class="kicker">RESEARCH & FURTHER READING</div><h2>Explore Trusted Sources</h2>
+<p class="intro" style="margin-top:15px">Use official and specialist sources to verify dates, geographical information, heritage details and visitor information. Individual entries should be checked before publication.</p>
+<div class="source-list">
+<div class="source"><a href="https://www.visitsaudi.com/" target="_blank" rel="noopener">Visit Saudi</a><br>Official tourism and destination information.</div>
+<div class="source"><a href="https://www.stats.gov.sa/" target="_blank" rel="noopener">General Authority for Statistics</a><br>Official statistical publications and data.</div>
+<div class="source"><a href="https://www.spa.gov.sa/" target="_blank" rel="noopener">Saudi Press Agency</a><br>Official news and national announcements.</div>
+<div class="source"><a href="https://whc.unesco.org/en/statesparties/sa" target="_blank" rel="noopener">UNESCO World Heritage</a><br>World Heritage properties and documentation.</div>
+<div class="source"><a href="https://www.rcu.gov.sa/" target="_blank" rel="noopener">Royal Commission for AlUla</a><br>AlUla heritage, archaeology and development.</div>
+<div class="source"><a href="https://www.mewa.gov.sa/" target="_blank" rel="noopener">Ministry of Environment, Water and Agriculture</a><br>Environment and natural resources.</div>
+<div class="source"><a href="https://www.sgs.org.sa/" target="_blank" rel="noopener">Saudi Geological Survey</a><br>Geology and geological information.</div>
+<div class="source"><a href="https://www.moc.gov.sa/" target="_blank" rel="noopener">Ministry of Culture</a><br>Culture, arts and heritage initiatives.</div>
 </div>
 </section>
-
-</main>
 
 <footer>
-<div class="container">
-<div class="brand">SAUDI ARABIA 360</div>
-<p>A digital encyclopedia and interactive atlas of the Kingdom of Saudi Arabia.</p>
-<p style="max-width:800px;margin:12px auto">This is an expanding educational project. Profiles are introductory references and should be checked against reliable sources before being treated as authoritative. Map markers show selected locations, not official boundaries.</p>
-<p>© 2026 SAUDI ARABIA 360</p>
+<div class="footer-row">
+<div>
+<div class="logo">SAUDI ARABIA 360</div>
+<p>A growing independent digital encyclopedia and interactive atlas dedicated to exploring the geography, history, heritage and places of the Kingdom of Saudi Arabia.</p>
+<p class="credit">Made by Abdul Sami</p>
 </div>
+<div><div class="kicker">EXPLORE</div><p><a href="#regions">Regions</a> · <a href="#encyclopedia">Encyclopedia</a> · <a href="#atlas">Atlas</a> · <a href="#knowledge">Knowledge</a></p></div>
+</div>
+<small>© 2026 SAUDI ARABIA 360 · Educational and informational project. Information should be independently verified before use.</small>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-"use strict";
+const regions=[
+["Riyadh","Central region and national capital.",24.7136,46.6753],
+["Makkah","Western region and home of Makkah.",21.3891,39.8579],
+["Madinah","Historic Islamic and cultural region.",24.5247,39.5692],
+["Eastern Province","Arabian Gulf coast and energy hub.",26.4207,50.0888],
+["Asir","Highlands, mountains and heritage villages.",18.2164,42.5053],
+["Jazan","Southern coast, islands and mountains.",16.8894,42.5706],
+["Tabuk","Northwestern landscapes and archaeology.",28.3838,36.5550],
+["Hail","Desert landscapes and ancient rock art.",27.5114,41.7208],
+["Northern Borders","Northern plains and desert settlements.",30.9753,41.0381],
+["Al Jouf","Oases, archaeology and olive farms.",29.8874,39.3206],
+["Al Qassim","Agriculture, date farms and heritage towns.",26.3260,43.9750],
+["Al Baha","Mountain villages and forest landscapes.",20.0129,41.4677],
+["Najran","Southern heritage and ancient settlements.",17.5650,44.2289]
+];
 
-/* IMAGE PATH SYSTEM
-   Images 1 = saudi-001.jpg to saudi-100.jpg
-   Images 2 = saudi-101.jpg to saudi-200.jpg
-*/
-function getImagePath(number){
-  if(!Number.isInteger(number)||number<1||number>200)return "";
-  const filename="saudi-"+String(number).padStart(3,"0")+".jpg";
-  if(number<=100)return "Images 1/"+filename;
-  return "Images 2/"+filename;
+const places=[
+["Riyadh","Riyadh","City",24.7136,46.6753,1,"Saudi Arabia's capital and a major centre of government, business, education and culture.","The city has grown from a historic oasis settlement into a major metropolitan centre.","Explore its historic districts, museums, parks and modern architecture."],
+["Diriyah","Riyadh","Heritage",24.7333,46.5750,7,"Historic settlement associated with the First Saudi State.","At-Turaif preserves important mud-brick architecture and historical heritage.","A major destination for understanding the history of the Saudi state."],
+["Al Masmak Fortress","Riyadh","Heritage",24.6310,46.7130,64,"A historic clay and mud-brick fortress in central Riyadh.","The fortress is closely connected to the recapture of Riyadh in 1902.","A significant landmark in Saudi national history."],
+["Kingdom Centre","Riyadh","Landmark",24.7110,46.6740,62,"A prominent skyscraper on Riyadh's skyline.","It became one of the best-known symbols of modern Riyadh.","An architectural and commercial landmark."],
+["Al Faisaliah Tower","Riyadh","Landmark",24.6900,46.6850,63,"A distinctive tower in the Olaya district.","It represents an important phase of modern urban development.","A recognisable feature of the capital."],
+["Wadi Hanifah","Riyadh","Nature",24.6500,46.5700,82,"A long valley running through the Riyadh region.","The valley has historically supported settlements and water resources.","An important natural corridor and recreational landscape."],
+["Edge of the World","Riyadh","Nature",24.9470,45.9970,11,"A dramatic escarpment along the Tuwaiq plateau.","Its cliffs overlook a broad open landscape.","Known for its striking geological scenery."],
+["Ushaiger Heritage Village","Riyadh","Village",25.3400,45.1900,21,"A historic Najdi settlement northwest of Riyadh.","Traditional houses and narrow lanes preserve elements of local architecture.","A valuable example of Najdi heritage."],
+["Shaqra","Riyadh","Town",25.2420,45.2500,137,"A historic town in the Najd region.","The town contains traditional architecture and heritage sites.","A centre of regional history and settlement."],
+["Al Ghat","Riyadh","Town",26.0300,44.9500,140,"A historic town north of Riyadh.","Its old neighbourhoods reflect traditional settlement patterns.","Known for heritage architecture and oasis history."],
+["Makkah","Makkah","City",21.3891,39.8579,4,"A city of central importance to Islam and the annual Hajj pilgrimage.","Its history is closely associated with the Prophet Ibrahim and the Prophet Muhammad.","Home to Al-Masjid al-Haram."],
+["Jeddah","Makkah","City",21.4858,39.1925,3,"A major Red Sea port and a historic gateway to Makkah.","Its maritime trade and pilgrimage connections shaped its development.","Known for its waterfront and historic Al-Balad district."],
+["Taif","Makkah","City",21.2703,40.4158,13,"A highland city east of Makkah.","Its elevation gives it a different climate from nearby lowland cities.","Known for rose farms, orchards and mountain scenery."],
+["Al Hada","Makkah","Nature",21.3650,40.2800,123,"A mountain area near Taif.","Its winding mountain roads connect highland communities.","A well-known mountain destination."],
+["Al Shafa","Makkah","Nature",21.1000,40.3000,122,"A highland area southwest of Taif.","Mountain terrain and agricultural terraces shape its landscape.","Known for cooler highland scenery."],
+["Rabigh","Makkah","Coastal",22.8000,39.0300,48,"A coastal town on the Red Sea.","Its location has supported transport, trade and industrial activity.","An important coastal settlement."],
+["Al Lith","Makkah","Coastal",20.1500,40.2700,59,"A Red Sea coastal town south of Jeddah.","The surrounding coastline includes marine and island environments.","A gateway to southern Red Sea landscapes."],
+["Madinah","Madinah","City",24.5247,39.5692,5,"A major historic city and one of Islam's holiest cities.","The city is associated with the Hijrah and the early Muslim community.","Home to Al-Masjid an-Nabawi."],
+["Quba Mosque","Madinah","Heritage",24.4390,39.6170,90,"A historic mosque south of the Prophet's Mosque.","It holds an important place in Islamic history.","A major religious and historical landmark."],
+["Mount Uhud","Madinah","Nature",24.5050,39.6150,94,"A mountain north of Madinah.","It is associated with the Battle of Uhud.","A significant historical and geographical landmark."],
+["Yanbu","Madinah","Coastal",24.0895,38.0618,15,"A Red Sea port city.","The city has historic maritime links and modern industrial facilities.","Known for its coastline and waterfront."],
+["AlUla","Madinah","Town",26.6080,37.9230,6,"A historic oasis region in northwestern Saudi Arabia.","Its landscape contains archaeological sites, old settlements and dramatic rock formations.","A major heritage and tourism destination."],
+["Hegra","Madinah","Archaeology",26.7870,37.9530,83,"An ancient Nabataean archaeological site near AlUla.","It contains monumental tombs carved into sandstone.","Saudi Arabia's first UNESCO World Heritage property."],
+["Dadan","Madinah","Archaeology",26.6200,37.9100,84,"An ancient settlement and archaeological site in AlUla.","It was an important centre in ancient northern Arabian history.","Known for its archaeological remains."],
+["Elephant Rock","Madinah","Nature",26.7000,37.9200,25,"A sandstone formation shaped by natural erosion.","Wind and water helped create its distinctive outline.","One of AlUla's best-known natural landmarks."],
+["Maraya","Madinah","Landmark",26.6500,37.9200,26,"A mirrored concert and event venue in the AlUla landscape.","Its reflective exterior mirrors the surrounding desert scenery.","A contemporary architectural landmark."],
+["Dammam","Eastern Province","City",26.4207,50.0888,12,"A major city on the Arabian Gulf.","It is an important centre for administration, trade and transport.","The capital of the Eastern Province."],
+["Al Khobar","Eastern Province","City",26.2172,50.1971,12,"A coastal city south of Dammam.","Its waterfront and commercial districts form part of the Dammam metropolitan area.","Known for its corniche and urban coastline."],
+["Dhahran","Eastern Province","City",26.2361,50.0393,101,"A city associated with energy, education and research.","It developed alongside the petroleum industry.","Home to important educational and cultural institutions."],
+["Al Ahsa Oasis","Eastern Province","Nature",25.3830,49.5800,31,"A vast oasis landscape in eastern Saudi Arabia.","Its date palm groves and historic water systems support long-established settlement.","A UNESCO-listed cultural landscape."],
+["Ibrahim Palace","Eastern Province","Heritage",25.3800,49.5850,32,"A historic palace in Al Hofuf.","The complex reflects regional architectural and political history.","A prominent Al Ahsa heritage landmark."],
+["Qaisariah Souq","Eastern Province","Heritage",25.3800,49.5900,102,"A traditional market in Al Hofuf.","Its shops and lanes preserve commercial traditions.","An important part of Al Ahsa's historic urban life."],
+["Tarout Castle","Eastern Province","Heritage",26.5700,50.0600,33,"A historic fort on Tarout Island.","The island has a long history of settlement and maritime exchange.","A major heritage landmark in Qatif."],
+["Jubail","Eastern Province","City",27.0000,49.6600,38,"A coastal city with a major industrial and commercial role.","Its modern development includes extensive industrial infrastructure.","An important centre of industry and port activity."],
+["Half Moon Bay","Eastern Province","Coastal",26.1000,50.1000,78,"A curved bay on the Arabian Gulf coast.","Its coastline is associated with recreation and marine environments.","A popular coastal landscape."],
+["Al Uqair","Eastern Province","Heritage",25.6500,50.2100,159,"A historic port on the eastern coast.","It was an important trading and transport location.","A significant part of the region's maritime history."],
+["Abha","Asir","City",18.2164,42.5053,8,"A highland city and administrative centre of Asir.","Its elevation and mountain surroundings influence its climate.","Known for mountain scenery and cultural heritage."],
+["Al Soudah","Asir","Nature",18.2700,42.3700,41,"A mountain area near Abha.","It includes high elevations, forested slopes and panoramic views.","A major highland destination."],
+["Rijal Almaa","Asir","Village",18.2100,42.2800,22,"A historic mountain village in Asir.","Its stone buildings and colourful decorations reflect regional architectural traditions.","A notable heritage destination."],
+["Habala","Asir","Village",18.0900,42.8100,43,"A historic settlement in a dramatic mountain setting.","Its traditional location is associated with steep terrain.","A distinctive Asir heritage site."],
+["Tanomah","Asir","Town",18.9500,42.1200,45,"A highland town in the Asir region.","Forested mountain slopes and seasonal weather shape the area.","Known for its mountain environment."],
+["Al Namas","Asir","Town",19.1200,42.1200,46,"A highland town in northern Asir.","Its elevated setting provides broad mountain views.","An important highland settlement."],
+["Najran","Najran","City",17.5650,44.2289,17,"A southern city near the border with Yemen.","The region has a long history of trade and settlement.","Known for its distinctive mud-brick architecture."],
+["Al Ukhdood","Najran","Archaeology",17.4900,44.1300,108,"An archaeological site near Najran.","Its remains reveal aspects of ancient settlement and regional history.","An important archaeological destination."],
+["Emarah Palace","Najran","Heritage",17.4900,44.1300,109,"A historic palace in Najran.","Its architecture reflects local building traditions.","A recognised heritage landmark."],
+["Jazan","Jazan","City",16.8894,42.5706,18,"A port city on the Red Sea in southwestern Saudi Arabia.","Its coastal location connects mainland communities and nearby islands.","An important regional centre."],
+["Farasan Islands","Jazan","Island",16.7000,42.0500,10,"An archipelago in the Red Sea.","The islands contain coastal habitats and important marine environments.","Known for biodiversity and island heritage."],
+["Wadi Lajab","Jazan","Nature",17.5000,42.9500,53,"A dramatic valley between steep rocky walls.","Its landscape includes narrow passages and seasonal water features.","A distinctive natural destination."],
+["Fayfa Mountains","Jazan","Nature",17.2500,43.1000,54,"A mountain range in the Jazan region.","Steep slopes and agricultural terraces shape the landscape.","Known for its mountain villages and scenery."],
+["Tabuk","Tabuk","City",28.3838,36.5550,14,"A major city in northwestern Saudi Arabia.","Its location connects northern settlements and routes.","An important regional administrative centre."],
+["Wadi Disah","Tabuk","Nature",27.6500,36.4000,42,"A dramatic valley surrounded by sandstone formations.","Its landscape includes cliffs, palms and seasonal watercourses.","One of the region's best-known natural environments."],
+["Hisma Desert","Tabuk","Nature",27.8000,36.0000,43,"A desert landscape of sandstone formations.","Wind erosion has shaped striking rock formations.","Known for its expansive desert scenery."],
+["Duba","Tabuk","Coastal",27.3500,35.6900,59,"A Red Sea coastal town.","Its port connects the northwest coastline with maritime routes.","An important coastal settlement."],
+["Tayma","Tabuk","Archaeology",27.6200,38.5400,57,"An ancient oasis settlement.","It has evidence of long-distance trade and ancient communities.","An important archaeological location."],
+["Hail","Hail","City",27.5114,41.7208,16,"A city in north-central Saudi Arabia.","It is associated with historic routes and surrounding desert landscapes.","A regional centre for culture and heritage."],
+["Jubbah","Hail","Archaeology",28.0000,40.9000,35,"An archaeological area in the Hail region.","Rock art provides evidence of ancient human activity.","A UNESCO-listed rock art landscape."],
+["A'arif Fort","Hail","Heritage",27.5200,41.6900,110,"A historic fort overlooking Hail.","It reflects the defensive architecture of the region.","A landmark of Hail's history."],
+["Al Qishlah Palace","Hail","Heritage",27.5200,41.6900,111,"A large historic building in Hail.","It is associated with the region's administrative and military history.","An important heritage structure."],
+["Sakaka","Al Jouf","City",29.9697,40.2064,141,"The principal city of Al Jouf.","It is surrounded by agricultural and archaeological landscapes.","A northern regional centre."],
+["Dumat Al Jandal","Al Jouf","Town",29.8100,39.8700,56,"An ancient oasis settlement.","Its history includes trade, settlement and regional fortifications.","Known for its castle and historic mosque."],
+["Marid Castle","Al Jouf","Heritage",29.8100,39.8700,57,"A historic castle in Dumat Al Jandal.","The fortification overlooks the old settlement.","A major northern heritage landmark."],
+["Al Rajajil Stones","Al Jouf","Archaeology",29.8000,40.0000,58,"A group of ancient standing stone pillars.","Their purpose and cultural context remain subjects of archaeological study.","An unusual prehistoric archaeological site."],
+["Buraydah","Al Qassim","City",26.3260,43.9750,20,"The principal city of Al Qassim.","The region is known for agricultural production and date markets.","An important central Saudi city."],
+["Unaizah","Al Qassim","Town",26.0800,43.9900,157,"A historic town in Al Qassim.","Its heritage includes traditional architecture and agricultural life.","Known for its cultural and commercial history."],
+["Ushaiger","Al Qassim","Village",25.3400,45.1900,21,"A traditional Najdi heritage settlement.","Its old houses and lanes illustrate regional architecture.","A well-known heritage village."],
+["Al Rass","Al Qassim","Town",25.8700,43.5000,158,"A town in the Al Qassim region.","Its development is linked to agriculture and regional trade.","An important regional settlement."],
+["Al Baha","Al Baha","City",20.0129,41.4677,19,"A highland city surrounded by mountain landscapes.","Its region includes forests, valleys and traditional villages.","A gateway to the Al Baha highlands."],
+["Dhee Ayn","Al Baha","Village",19.9200,41.4400,42,"A historic stone village on a mountain slope.","Its buildings use local stone and traditional construction methods.","A distinctive heritage destination."],
+["Raghadan Forest","Al Baha","Nature",20.0200,41.4500,125,"A forested area near Al Baha.","Its elevated landscape provides views over surrounding valleys.","Known for its natural scenery."],
+["Al Mandaq","Al Baha","Town",20.1700,41.2800,127,"A highland town in Al Baha.","The surrounding area includes mountain communities and agricultural landscapes.","Part of the region's highland settlement network."],
+["Arar","Northern Borders","City",30.9753,41.0381,1,"A northern Saudi city near the Iraq border.","It serves as a regional administrative and service centre.","An important northern settlement."],
+["Rafha","Northern Borders","Town",29.6300,43.5000,1,"A town in the Northern Borders region.","Its location connects northern communities and transport routes.","A regional settlement in northern Saudi Arabia."]
+];
+
+function imagePath(n){
+if(!n||n<1||n>200)return "";
+const f="saudi-"+String(n).padStart(3,"0")+".jpg";
+return n<=100?"Images 1/"+f:"Images 2/"+f;
 }
 
-/* REGIONS */
-const regions=[
-{name:"Riyadh",capital:"Riyadh",description:"Central Saudi Arabia and home to the national capital.",geography:"The region lies on the Najd plateau. Its landscapes include rocky escarpments, desert plains and valleys such as Wadi Hanifah.",history:"Diriyah is closely associated with the early history of the Saudi state. The region has long histories of settlement, trade and agriculture.",culture:"Najdi architecture, traditional construction, poetry, hospitality and regional food traditions form part of its heritage.",economy:"Government, finance, technology, education, commerce and transport are major economic activities."},
-{name:"Makkah",capital:"Makkah",description:"A western region containing Makkah and the major coastal city of Jeddah.",geography:"The region extends from the Red Sea coast into western mountain and highland landscapes.",history:"Makkah has a central place in Islamic history. Jeddah developed as an important Red Sea port and gateway for pilgrims.",culture:"Coastal and inland traditions, historic architecture, crafts and regional food cultures shape the region.",economy:"Pilgrimage, tourism, ports, trade, services and manufacturing are important."},
-{name:"Madinah",capital:"Madinah",description:"A northwestern region known for Madinah, AlUla and historic landscapes.",geography:"Includes western highlands, lava fields, desert areas, coastal environments and agricultural oases.",history:"Madinah is one of Islam's two holiest cities. The wider region contains archaeological locations including Hegra.",culture:"Religious heritage, oasis agriculture, traditional markets and historic architecture are important.",economy:"Pilgrimage, agriculture, tourism, trade and services are major activities."},
-{name:"Eastern Province",capital:"Dammam",description:"The eastern region along the Arabian Gulf, with major energy and industrial centres.",geography:"Includes Gulf coastlines, islands, desert environments and the Al Ahsa oasis.",history:"The Gulf coast has a long history of maritime trade, pearling, fishing and settlement. Petroleum development transformed the region.",culture:"Coastal traditions, maritime heritage, oasis farming and traditional markets contribute to regional culture.",economy:"Energy, petrochemicals, manufacturing, ports, logistics and agriculture are major sectors."},
-{name:"Al Qassim",capital:"Buraydah",description:"A central-northern region known for agriculture, dates and historic towns.",geography:"Forms part of the Najd plateau, with plains, sandy areas, valleys and agricultural zones.",history:"Settlements developed around trade, agriculture, water sources and routes across central Arabia.",culture:"Date farming, traditional markets, historic houses and local food are important cultural features.",economy:"Agriculture, food production, trade, education and services contribute to the economy."},
-{name:"Asir",capital:"Abha",description:"A southwestern highland region famous for mountains, forests and distinctive architecture.",geography:"Includes elevated mountain terrain, valleys, escarpments and areas influenced by seasonal rainfall.",history:"The region contains long-established mountain communities and historic settlements.",culture:"Traditional painted architecture, crafts, farming traditions and regional cuisine are distinctive.",economy:"Tourism, agriculture, retail and services contribute to the economy."},
-{name:"Tabuk",capital:"Tabuk",description:"A northwestern region with dramatic mountains, desert landscapes and Red Sea coastline.",geography:"Includes mountain ranges, desert plateaus, coastal plains, valleys and sandstone formations.",history:"The area contains ancient routes and settlements. Tayma demonstrates a long history of human settlement.",culture:"Northern Arabian architecture, desert heritage, crafts and coastal traditions contribute to its identity.",economy:"Tourism, agriculture, transport, construction and services are important."},
-{name:"Hail",capital:"Hail",description:"A northern-central region known for mountain landscapes and prehistoric rock art.",geography:"Includes the Jabal Aja and Jabal Salma mountain areas, desert plains and settlements.",history:"The region is associated with ancient human activity and important rock art landscapes.",culture:"Hospitality, poetry, historic forts, desert traditions and local cuisine are part of its heritage.",economy:"Agriculture, services, trade, transport and tourism contribute to the economy."},
-{name:"Northern Borders",capital:"Arar",description:"A northern region characterised by open landscapes and borderland settlements.",geography:"Includes broad plains, desert and semi-desert environments, low hills and seasonal drainage systems.",history:"Its location connected communities and routes across northern Arabia.",culture:"Northern Arabian traditions, hospitality and pastoral heritage are important themes.",economy:"Mining, livestock, trade, transport and public services are among its activities."},
-{name:"Jazan",capital:"Jazan",description:"A southwestern coastal region with islands, fertile plains and high mountains.",geography:"Extends from the Red Sea coast and Farasan Islands to inland plains and elevated Fayfa.",history:"Coastal and mountain communities have long histories of maritime activity, agriculture and trade.",culture:"Terraced farming, mountain architecture, fishing, crafts and regional food are important.",economy:"Agriculture, fishing, trade, port activity and tourism contribute to the economy."},
-{name:"Najran",capital:"Najran",description:"A southern region with distinctive oasis heritage and important archaeological sites.",geography:"Includes desert environments, valleys, oasis landscapes and mountain areas.",history:"Najran has a long history as an oasis settlement and centre on historic routes.",culture:"Mud-brick architecture, palm cultivation, crafts, markets and regional cuisine are part of its identity.",economy:"Agriculture, trade, services and public services contribute to the region."},
-{name:"Al Baha",capital:"Al Baha",description:"A southwestern region with forested highlands, valleys and historic villages.",geography:"Includes elevated mountain areas, escarpments, forested slopes and lower plains.",history:"Villages reflect long-standing patterns of mountain agriculture and local trade.",culture:"Stone architecture, historic villages, traditional farming and crafts are key features.",economy:"Agriculture, tourism, services and local trade are important."},
-{name:"Al Jouf",capital:"Sakaka",description:"A northern region known for archaeological heritage, agriculture and oasis landscapes.",geography:"Includes desert plains, low hills, agricultural areas and the Dumat Al Jandal oasis.",history:"Al Jouf has been connected with ancient routes and settlements.",culture:"Traditional architecture, olive cultivation, date farming and northern Arabian traditions contribute to its culture.",economy:"Agriculture, food processing, trade and services contribute to the economy."}
-];
-
-/* LOCATION DATABASE
-   Each entry has a photo number matching your 200 image files.
-   Photo appears only inside the selected location profile.
-*/
-const places=[
-{name:"Riyadh",region:"Riyadh",type:"City",image:2,lat:24.7136,lng:46.6753,description:"The capital of Saudi Arabia and a major political, economic, educational and cultural centre.",geography:"Located on the Najd plateau in central Saudi Arabia. Wadi Hanifah runs through the wider metropolitan landscape.",history:"Riyadh developed from an oasis settlement and became the capital of the modern Saudi state in the twentieth century.",importance:"The national capital and a major centre for government, finance, business, education and culture."},
-{name:"Diriyah",region:"Riyadh",type:"Heritage",image:7,lat:24.7333,lng:46.575,description:"A historic settlement northwest of central Riyadh associated with the early Saudi state.",geography:"Located in the Wadi Hanifah area, with valley terrain and traditional Najdi settlements.",history:"At-Turaif in Diriyah is a UNESCO World Heritage Site and an important place in the history of the first Saudi state.",importance:"A major site for understanding Najdi architecture and the political history of Saudi Arabia."},
-{name:"Ushaiger Heritage Village",region:"Riyadh",type:"Village",image:21,lat:25.345,lng:45.185,description:"A historic Najdi settlement known for traditional buildings and heritage surroundings.",geography:"Located in the central Najd landscape, within an area of settlements and desert terrain.",history:"Its traditional settlement pattern reflects the architectural and community history of central Arabia.",importance:"An example of historic Najdi village architecture and settlement life."},
-{name:"Wadi Hanifah",region:"Riyadh",type:"Nature",image:82,lat:24.65,lng:46.58,description:"A major valley system running through the Riyadh area.",geography:"A long valley with natural drainage features and an important role in the landscape of Najd.",history:"The valley has supported settlement and agriculture in the Riyadh area for generations.",importance:"An important geographical feature and urban environmental landscape."},
-{name:"Masmak Fortress",region:"Riyadh",type:"Heritage",image:68,lat:24.631,lng:46.713,description:"A historic fortress in central Riyadh.",geography:"Located in the historic centre of Riyadh.",history:"The fortress is associated with the 1902 recapture of Riyadh by Abdulaziz Al Saud.",importance:"A landmark connected with the formation of modern Saudi Arabia."},
-{name:"Kingdom Centre Tower",region:"Riyadh",type:"Landmark",image:66,lat:24.711,lng:46.674,description:"A prominent skyscraper and recognisable part of Riyadh's modern skyline.",geography:"Located in the urban centre of Riyadh.",history:"The tower became a symbol of the city's modern architectural development.",importance:"Represents contemporary urban and commercial development in the capital."},
-{name:"Makkah",region:"Makkah",type:"City",image:4,lat:21.3891,lng:39.8579,description:"The holiest city in Islam and the destination of the annual Hajj pilgrimage.",geography:"Located inland in a valley surrounded by rocky hills in western Saudi Arabia.",history:"Makkah has a central place in Islamic history and is the birthplace of Prophet Muhammad.",importance:"Contains Masjid al-Haram and the Kaaba, toward which Muslims pray."},
-{name:"Jeddah",region:"Makkah",type:"City",image:3,lat:21.4858,lng:39.1925,description:"A major Red Sea port city and one of the Kingdom's most important urban centres.",geography:"Located on the eastern coast of the Red Sea.",history:"Jeddah developed as a historic port and gateway for pilgrims travelling to Makkah.",importance:"A major centre for commerce, transport, culture, tourism and international connections."},
-{name:"Historic Jeddah - Al Balad",region:"Makkah",type:"Heritage",image:62,lat:21.485,lng:39.187,description:"The historic district of Jeddah, known for traditional architecture and historic merchant houses.",geography:"Located close to the Red Sea waterfront in central Jeddah.",history:"The district developed as an important trading and pilgrimage gateway. Historic Jeddah is a UNESCO World Heritage Site.",importance:"Its architecture and urban layout provide insight into Red Sea trade and settlement."},
-{name:"Taif",region:"Makkah",type:"City",image:13,lat:21.2703,lng:40.4158,description:"A city in the western highlands known for its elevated setting and agricultural traditions.",geography:"Located in the Sarawat mountain area at a higher elevation than the nearby coastal plain.",history:"Taif has a long history as a regional settlement and agricultural centre.",importance:"Known for its highland environment, rose cultivation and regional tourism."},
-{name:"AlUla",region:"Madinah",type:"Town",image:6,lat:26.6084,lng:37.9232,description:"A historic oasis region surrounded by sandstone landscapes and archaeological heritage.",geography:"Located in northwestern Saudi Arabia, within a landscape of valleys, sandstone formations and oasis agriculture.",history:"The wider area contains ancient settlements and trade routes, including Dadan and Hegra.",importance:"A major archaeological and cultural landscape with international heritage significance."},
-{name:"Hegra - Qasr Al-Farid",region:"Madinah",type:"Heritage",image:93,lat:26.784,lng:37.955,description:"An archaeological site containing monumental Nabataean tombs carved into sandstone.",geography:"Located north of AlUla in a desert sandstone landscape.",history:"Hegra was a major Nabataean settlement and is Saudi Arabia's first UNESCO World Heritage Site.",importance:"Its tombs, inscriptions and remains are important evidence of Nabataean history."},
-{name:"Madinah",region:"Madinah",type:"City",image:5,lat:24.4672,lng:39.6111,description:"One of Islam's two holiest cities and a major religious and historical centre.",geography:"Located in western Saudi Arabia in a basin surrounded by volcanic and rocky terrain.",history:"The city is closely associated with the Hijrah and the early Muslim community.",importance:"The Prophet's Mosque and other historic sites make it one of the most significant cities in Islamic history."},
-{name:"Yanbu",region:"Madinah",type:"City",image:15,lat:24.0895,lng:38.0618,description:"A Red Sea coastal city with port, industrial and maritime importance.",geography:"Located on the western coastline of Saudi Arabia.",history:"Yanbu has a long history as a coastal settlement and port.",importance:"An important industrial, commercial and coastal centre."},
-{name:"Khaybar",region:"Madinah",type:"Town",image:19,lat:25.695,lng:39.285,description:"A historic oasis area north of Madinah.",geography:"The area includes oasis landscapes and volcanic terrain.",history:"Khaybar is known for historical significance in early Islamic history and its older settlements.",importance:"Illustrates the importance of oases and fortified settlements in western Arabia."},
-{name:"Dammam",region:"Eastern Province",type:"City",image:12,lat:26.4207,lng:50.0888,description:"The capital of the Eastern Province and a major urban and commercial centre.",geography:"Located on the Arabian Gulf coast.",history:"The city's modern growth is closely connected with the development of the petroleum industry.",importance:"A centre for government, business, transport and coastal development."},
-{name:"Al Khobar",region:"Eastern Province",type:"City",image:12,lat:26.2172,lng:50.1971,description:"A coastal city south of Dammam with commercial, residential and waterfront districts.",geography:"Located along the Arabian Gulf.",history:"Its growth is connected with development in the Eastern Province and the energy sector.",importance:"An important urban, business and leisure destination."},
-{name:"Dhahran - Ithra",region:"Eastern Province",type:"Landmark",image:101,lat:26.2361,lng:50.0393,description:"Dhahran is associated with the petroleum industry, education and research. Ithra is a major cultural centre.",geography:"Located inland from the Arabian Gulf coast near Dammam and Al Khobar.",history:"Dhahran became a major centre during development of the Saudi petroleum industry.",importance:"Important for energy, research, education, culture and industry."},
-{name:"Al Ahsa Oasis",region:"Eastern Province",type:"Nature",image:30,lat:25.383,lng:49.586,description:"A vast historic oasis landscape in the Eastern Province.",geography:"An oasis environment supported by groundwater, palm cultivation and settlements.",history:"Al Ahsa has a long history of settlement, agriculture and regional trade. The oasis is a UNESCO World Heritage Site.",importance:"An outstanding example of human adaptation to an arid environment."},
-{name:"Qatif",region:"Eastern Province",type:"Town",image:172,lat:26.5196,lng:50.0115,description:"A historic coastal area with a long maritime and agricultural heritage.",geography:"Located along the Arabian Gulf in an area of coastal settlements and oasis agriculture.",history:"Qatif has a long history connected with pearling, fishing, trade and date cultivation.",importance:"An important part of the cultural and maritime history of the Gulf coast."},
-{name:"Buraydah",region:"Al Qassim",type:"City",image:20,lat:26.3592,lng:43.9818,description:"The regional capital of Al Qassim and an important agricultural and commercial centre.",geography:"Located in the central-northern part of Saudi Arabia in the Najd plateau region.",history:"The city's development is linked with agriculture, markets and trade routes.",importance:"Known for agricultural production and its role as a regional centre."},
-{name:"Unaizah",region:"Al Qassim",type:"City",image:176,lat:26.0843,lng:43.9935,description:"A historic city in Al Qassim with agricultural and cultural traditions.",geography:"Located in a fertile area of the Najd region.",history:"Its history is closely connected with oasis agriculture, markets and regional trade.",importance:"An important centre for agriculture, heritage and local commerce."},
-{name:"Abha",region:"Asir",type:"City",image:8,lat:18.2164,lng:42.5053,description:"The regional capital of Asir, located in the southwestern highlands.",geography:"Situated in mountainous terrain at a relatively high elevation.",history:"Abha developed as an important administrative and commercial centre for the Asir highlands.",importance:"A gateway to the region's mountain landscapes and cultural heritage."},
-{name:"Rijal Almaa",region:"Asir",type:"Village",image:22,lat:18.207,lng:42.28,description:"A historic village known for distinctive multi-storey stone architecture.",geography:"Located in the mountainous landscape of Asir.",history:"The village reflects historic settlement, trade and architectural traditions in southwestern Arabia.",importance:"An example of regional historic architecture."},
-{name:"Al Soudah",region:"Asir",type:"Nature",image:41,lat:18.273,lng:42.37,description:"A highland mountain area near Abha.",geography:"Part of the elevated Asir mountain landscape, with cooler conditions than many lowland areas.",history:"The area is associated with mountain communities and highland tourism.",importance:"Known for mountain scenery and natural environment."},
-{name:"Fayfa Mountains",region:"Jazan",type:"Nature",image:48,lat:17.26,lng:43.105,description:"A mountainous area in Jazan known for steep slopes and terraced agriculture.",geography:"The mountain landscape rises above the coastal and inland plains of southwestern Saudi Arabia.",history:"Local communities have adapted farming and settlement to steep mountain terrain.",importance:"Demonstrates traditional mountain agriculture and landscape diversity."},
-{name:"Farasan Islands",region:"Jazan",type:"Nature",image:10,lat:16.7,lng:42.05,description:"An archipelago in the Red Sea off the coast of Jazan.",geography:"The islands include coastal habitats, marine environments and coral reef ecosystems.",history:"The islands have a history of fishing, maritime movement and settlement.",importance:"Important for marine biodiversity and Red Sea natural heritage."},
-{name:"Wadi Lajab",region:"Jazan",type:"Nature",image:47,lat:17.45,lng:42.95,description:"A dramatic valley landscape in the Jazan region.",geography:"The valley is surrounded by steep rocky terrain and shaped by water erosion.",history:"The landscape reflects geological and environmental processes in the southwestern mountains.",importance:"A notable natural destination and example of the region's varied terrain."},
-{name:"Najran",region:"Najran",type:"City",image:17,lat:17.4917,lng:44.1322,description:"The regional capital and a historic oasis city in southern Saudi Arabia.",geography:"Located in a valley environment near the southern border.",history:"Najran has a long history of settlement, trade and oasis agriculture.",importance:"An important centre of southern Arabian heritage and regional culture."},
-{name:"Al-Ukhdood",region:"Najran",type:"Heritage",image:108,lat:17.5,lng:44.13,description:"An archaeological site associated with the ancient history of Najran.",geography:"Located within the wider Najran oasis landscape.",history:"The site contains archaeological remains that help document the region's ancient settlement history.",importance:"A significant location for studying southern Arabian archaeology."},
-{name:"Al Baha",region:"Al Baha",type:"City",image:19,lat:20.0129,lng:41.4677,description:"The regional capital of Al Baha, located in the southwestern highlands.",geography:"The region includes highland terrain, forested slopes, valleys and lower plains.",history:"The area has a long history of village settlement and mountain agriculture.",importance:"A gateway to the region's forests, villages and highland landscapes."},
-{name:"Dhee Ayn Village",region:"Al Baha",type:"Village",image:23,lat:19.92,lng:41.44,description:"A historic stone village built on a rocky outcrop.",geography:"Located in a mountainous valley landscape in Al Baha.",history:"Its buildings reflect traditional settlement and construction practices in the region.",importance:"An important example of historic architecture in southwestern Saudi Arabia."},
-{name:"Tabuk",region:"Tabuk",type:"City",image:14,lat:28.3838,lng:36.555,description:"The regional capital of Tabuk in northwestern Saudi Arabia.",geography:"Located in a northwestern landscape of plains and mountain ranges.",history:"Tabuk is associated with historic routes and settlement in the northwestern Arabian Peninsula.",importance:"A major administrative, transport and service centre in the northwest."},
-{name:"Wadi Disah",region:"Tabuk",type:"Nature",image:27,lat:27.6,lng:36.4,description:"A striking valley landscape in the Tabuk region.",geography:"The valley is characterised by sandstone formations, steep cliffs and vegetation along parts of its watercourse.",history:"The landscape has been shaped by long-term geological and water processes.",importance:"One of the best-known natural landscapes in northwestern Saudi Arabia."},
-{name:"Tayma",region:"Tabuk",type:"Town",image:54,lat:27.633,lng:38.55,description:"An ancient oasis settlement in the Tabuk region.",geography:"Located in a desert oasis environment in northwestern Saudi Arabia.",history:"Tayma was an important settlement and trading centre in ancient Arabia.",importance:"Its archaeological heritage provides evidence of long-distance trade and settlement."},
-{name:"Duba",region:"Tabuk",type:"Town",image:57,lat:27.35,lng:35.69,description:"A coastal town on the Red Sea in the Tabuk region.",geography:"Located on the northwestern Red Sea coast.",history:"Duba has a history as a coastal settlement and port.",importance:"Part of the region's maritime and transport network."},
-{name:"Hail",region:"Hail",type:"City",image:16,lat:27.5114,lng:41.7208,description:"The regional capital of Hail in north-central Saudi Arabia.",geography:"Located near the Aja mountain range in a landscape of mountains and desert plains.",history:"Hail developed as an important settlement and centre on historic routes across northern Arabia.",importance:"A regional centre for administration, culture, agriculture and tourism."},
-{name:"Jubbah Rock Art",region:"Hail",type:"Heritage",image:24,lat:28,lng:40.95,description:"An important archaeological landscape containing prehistoric rock art.",geography:"Located in a desert setting near ancient lake environments and sandstone formations.",history:"The rock art records human activity over a long period and is part of the UNESCO-listed Hail rock art area.",importance:"Provides evidence of ancient communities and changing environments in northern Arabia."},
-{name:"Arar",region:"Northern Borders",type:"City",image:1,lat:30.9753,lng:41.0381,description:"The regional capital of the Northern Borders region.",geography:"Located in northern Saudi Arabia in a landscape of open plains and semi-desert terrain.",history:"Its modern development is linked with transport, regional administration and northern settlement.",importance:"An important administrative and service centre in the north."},
-{name:"Rafha",region:"Northern Borders",type:"Town",image:1,lat:29.626,lng:43.491,description:"A town in the Northern Borders region.",geography:"Located in the northern interior of Saudi Arabia.",history:"The town developed within the wider network of northern settlements and transport routes.",importance:"Serves local communities in the northern region."},
-{name:"Sakaka",region:"Al Jouf",type:"City",image:51,lat:29.9697,lng:40.2064,description:"The regional capital of Al Jouf in northern Saudi Arabia.",geography:"Located in a northern landscape of agricultural areas, plains and desert terrain.",history:"Sakaka is associated with the long settlement history of the Al Jouf oasis region.",importance:"A centre for regional administration, agriculture and services."},
-{name:"Dumat Al Jandal",region:"Al Jouf",type:"Town",image:50,lat:29.811,lng:39.866,description:"A historic oasis settlement in the Al Jouf region.",geography:"Located around an oasis and lake landscape in northern Saudi Arabia.",history:"Dumat Al Jandal has a long history as a settlement on ancient routes.",importance:"Its historic structures and archaeological landscape are important to northern Arabian history."},
-{name:"Al Rajajil Stones",region:"Al Jouf",type:"Heritage",image:52,lat:29.815,lng:40.05,description:"A prehistoric stone monument landscape near Sakaka.",geography:"Located in an open desert environment in Al Jouf.",history:"The standing stone pillars are an important archaeological feature. Their original purpose remains a subject of study.",importance:"Contributes to understanding prehistoric activity in northern Arabia."}
-];
-
-/* CREATE REGION CARDS */
 const regionGrid=document.getElementById("regionGrid");
-const regionSelect=document.getElementById("regionSelect");
-
-regions.forEach((region,index)=>{
-  const card=document.createElement("button");
-  card.className="region-card";
-  card.innerHTML=`<small>REGION ${String(index+1).padStart(2,"0")}</small><h3>${region.name}</h3><p>${region.description}</p>`;
-  card.addEventListener("click",()=>{
-    regionSelect.value=region.name;
-    renderPlaces();
-    document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
-  });
-  regionGrid.appendChild(card);
-
-  const option=document.createElement("option");
-  option.value=region.name;
-  option.textContent=region.name;
-  regionSelect.appendChild(option);
+regions.forEach((r,i)=>{
+const d=document.createElement("article");
+d.className="region";
+d.innerHTML=`<div class="num">REGION ${String(i+1).padStart(2,"0")}</div><h3>${r[0]}</h3><p>${r[1]}</p>`;
+d.onclick=()=>{document.getElementById("regionFilter").value=r[0];renderPlaces();document.getElementById("encyclopedia").scrollIntoView({behavior:"smooth"})};
+regionGrid.appendChild(d);
 });
 
-/* SEARCH AND FILTER */
-const search=document.getElementById("search");
-const typeSelect=document.getElementById("typeSelect");
-const placeGrid=document.getElementById("placeGrid");
-const resultCount=document.getElementById("resultCount");
+const regionFilter=document.getElementById("regionFilter");
+regions.forEach(r=>{const o=document.createElement("option");o.value=r[0];o.textContent=r[0];regionFilter.appendChild(o)});
+const chips=document.getElementById("regionChips");
+const allChip=document.createElement("button");
+allChip.className="chip active";allChip.textContent="ALL REGIONS";
+allChip.onclick=()=>{regionFilter.value="";document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));allChip.classList.add("active");renderPlaces()};
+chips.appendChild(allChip);
+regions.forEach(r=>{
+const b=document.createElement("button");b.className="chip";b.textContent=r[0];
+b.onclick=()=>{regionFilter.value=r[0];document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderPlaces()};
+chips.appendChild(b);
+});
 
 function renderPlaces(){
-  const q=search.value.toLowerCase().trim();
-  const r=regionSelect.value;
-  const t=typeSelect.value;
-
-  const filtered=places.filter(p=>{
-    const content=[p.name,p.region,p.type,p.description,p.geography,p.history,p.importance].join(" ").toLowerCase();
-    return content.includes(q)&&(r==="all"||p.region===r)&&(t==="all"||p.type===t);
-  });
-
-  resultCount.textContent=`Showing ${filtered.length} of ${places.length} directory entries`;
-  placeGrid.innerHTML="";
-
-  if(!filtered.length){
-    placeGrid.innerHTML='<div class="empty">No matching places found. Try another search.</div>';
-    return;
-  }
-
-  filtered.forEach(p=>{
-    const card=document.createElement("button");
-    card.className="place-card";
-    card.innerHTML=`<small>${p.type} · ${p.region}</small><h3>${p.name}</h3><p>${p.description}</p><span>OPEN ENCYCLOPEDIA PROFILE →</span>`;
-    card.addEventListener("click",()=>showProfile(p));
-    placeGrid.appendChild(card);
-  });
+const q=document.getElementById("search").value.toLowerCase().trim();
+const region=regionFilter.value,type=document.getElementById("typeFilter").value;
+const filtered=places.filter(p=>(!region||p[1]===region)&&(!type||p[2]===type)&&p.slice(0,3).join(" ").toLowerCase().includes(q));
+document.getElementById("resultCount").textContent=`Showing ${filtered.length} of ${places.length} directory entries`;
+const grid=document.getElementById("placesGrid");grid.innerHTML="";
+if(!filtered.length){grid.innerHTML='<div class="empty">No matching locations. Try another search or filter.</div>';return}
+filtered.forEach(p=>{
+const card=document.createElement("article");card.className="place";
+card.innerHTML=`<div class="type">${p[2]}</div><h3>${p[0]}</h3><p>${p[6]}</p><div class="place-foot"><small>${p[1]}</small><button class="open-profile">VIEW PROFILE ↗</button></div>`;
+card.querySelector("button").onclick=()=>openProfile(p);
+grid.appendChild(card);
+});
 }
 
-/* LOCATION PROFILE WITH THE CORRECT PHOTO FOLDER */
-function showProfile(p){
-  document.getElementById("profileType").textContent=p.type+" / SAUDI ARABIA";
-  document.getElementById("profileName").textContent=p.name;
-  document.getElementById("profileRegion").textContent=p.region+" Region";
-  document.getElementById("description").textContent=p.description;
-  document.getElementById("geography").textContent=p.geography;
-  document.getElementById("history").textContent=p.history;
-  document.getElementById("importance").textContent=p.importance;
-
-  const img=document.getElementById("profileImage");
-  img.style.display="block";
-  img.alt=p.name+" photograph";
-  img.onerror=function(){
-    this.onerror=null;
-    this.style.display="none";
-    document.getElementById("photoCaption").textContent="Photograph unavailable. Please check the matching image file in your repository.";
-  };
-  img.onload=function(){
-    document.getElementById("photoCaption").textContent="Image file: "+getImagePath(p.image);
-  };
-  img.src=getImagePath(p.image);
-
-  document.getElementById("profileNote").textContent=
-    "Reference image number: "+String(p.image).padStart(3,"0")+
-    ". Coordinates are approximate. Profiles are introductory and can be expanded with verified research.";
-
-  const profile=document.getElementById("profile");
-  profile.classList.add("show");
-  profile.scrollIntoView({behavior:"smooth",block:"start"});
+function openProfile(p){
+const profile=document.getElementById("profile");
+document.getElementById("profileTitle").textContent=p[0];
+document.getElementById("profileDescription").textContent=p[6];
+const img=document.getElementById("profileImage");
+img.hidden=true;img.onerror=()=>{img.hidden=true};img.onload=()=>{img.hidden=false};
+if(p[5]){img.src=imagePath(p[5]);img.alt=p[0]+" photograph"}
+document.getElementById("profileInfo").innerHTML=`
+<div class="profile-info"><strong>ADMINISTRATIVE REGION</strong><p>${p[1]}</p></div>
+<div class="profile-info"><strong>LOCATION CATEGORY</strong><p>${p[2]}</p></div>
+<div class="profile-info"><strong>HISTORICAL BACKGROUND</strong><p>${p[7]}</p></div>
+<div class="profile-info"><strong>GEOGRAPHICAL / CULTURAL SIGNIFICANCE</strong><p>${p[8]}</p></div>
+<div class="profile-info"><strong>COORDINATES</strong><p>${p[3].toFixed(4)}, ${p[4].toFixed(4)}</p></div>
+<div class="profile-info"><strong>RESEARCH STATUS</strong><p>Starter profile. Further primary-source research and verification recommended.</p></div>`;
+profile.classList.add("show");
+profile.scrollIntoView({behavior:"smooth",block:"start"});
+if(window.map)map.setView([p[3],p[4]],10);
 }
-
-document.getElementById("closeProfile").addEventListener("click",()=>{
-  document.getElementById("profile").classList.remove("show");
-});
-
-search.addEventListener("input",renderPlaces);
-regionSelect.addEventListener("change",renderPlaces);
-typeSelect.addEventListener("change",renderPlaces);
-
-document.getElementById("reset").addEventListener("click",()=>{
-  search.value="";
-  regionSelect.value="all";
-  typeSelect.value="all";
-  document.getElementById("profile").classList.remove("show");
-  renderPlaces();
-});
-
+function closeProfile(){document.getElementById("profile").classList.remove("show")}
 renderPlaces();
 
-/* INTERACTIVE MAP */
-const mapList=document.getElementById("mapList");
-const mapPlaces=places.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
-
-mapPlaces.slice(0,12).forEach(p=>{
-  const b=document.createElement("button");
-  b.textContent=p.name+" · "+p.region;
-  b.addEventListener("click",()=>{
-    if(window.saudiMap)window.saudiMap.setView([p.lat,p.lng],9);
-    const found=window.saudiMarkers?.find(x=>x.place===p);
-    if(found)found.marker.openPopup();
-  });
-  mapList.appendChild(b);
+let map;
+if(typeof L!=="undefined"){
+map=L.map("map").setView([23.8,44.5],5);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+regions.forEach(r=>L.circleMarker([r[2],r[3]],{
+radius:7,color:"#d7b66f",fillColor:"#d7b66f",fillOpacity:.85,weight:1
+}).addTo(map).bindPopup(`<b>${r[0]}</b><br>${r[1]}`));
+places.forEach(p=>{
+L.circleMarker([p[3],p[4]],{
+radius:4,color:"#f0d99b",fillColor:"#789b72",fillOpacity:.9,weight:1
+}).addTo(map).bindPopup(`<b>${p[0]}</b><br>${p[1]}<br><button onclick="openMapPlace('${p[0].replace(/'/g,"\\'")}')">View directory profile</button>`);
 });
-
-if(window.L){
-  const map=L.map("map").setView([23.8,45],5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom:18
-  }).addTo(map);
-
-  window.saudiMap=map;
-  window.saudiMarkers=[];
-
-  mapPlaces.forEach(p=>{
-    const marker=L.marker([p.lat,p.lng]).addTo(map);
-    marker.bindPopup(`<strong>${p.name}</strong><br>${p.region} Region<br>${p.type}`);
-    window.saudiMarkers.push({place:p,marker});
-  });
-  setTimeout(()=>map.invalidateSize(),400);
-}else{
-  document.getElementById("map").textContent="Map could not load. Check your internet connection and refresh.";
 }
-
-/* MOBILE NAVIGATION */
-document.getElementById("menuButton").addEventListener("click",()=>{
-  document.getElementById("navlinks").classList.toggle("open");
-});
-document.querySelectorAll(".navlinks a").forEach(a=>{
-  a.addEventListener("click",()=>{
-    document.getElementById("navlinks").classList.remove("open");
-  });
-});
+function openMapPlace(name){
+const p=places.find(x=>x[0]===name);if(p)openProfile(p);
+}
 </script>
-
 </body>
 </html>
